@@ -1,4 +1,4 @@
-:root {
+c:root {
   --bg-white: #ffffff;
   --bg-stone: #f4f3ee;
   --bg-stone-dark: #eae8e1;
@@ -358,6 +358,147 @@ pre {
 .left-rail:hover .new-space-btn,
 .left-rail:focus-within .new-space-btn {
   gap: 8px;
+}
+
+/* Bottom Account Section in Left Rail */
+.rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-section {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+.account-btn:hover {
+  background: var(--bg-stone);
+}
+
+.account-avatar-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.account-avatar-img,
+.account-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #141414;
+  display: grid;
+  place-items: center;
+  background: #141414;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--bg-white);
+}
+
+.account-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.account-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-label-block {
+  display: none;
+}
+
+.left-rail:hover .rail-label-block,
+.left-rail:focus-within .rail-label-block {
+  display: flex;
+}
+
+.account-popover {
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--bg-stone);
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+}
+
+.account-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+
+.account-pop-row code {
+  color: var(--ink);
+  font-weight: 600;
+  max-width: 125px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-signout-btn {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #141414;
+  background: #141414;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-signout-btn:hover {
+  background: #e11d48;
+  border-color: #e11d48;
 }
 
 /* Center Stone Canvas */

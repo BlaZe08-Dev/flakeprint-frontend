@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import flakeprintLogo from '../../assets/flakeprint-logo.png';
 import type { ProjectSummary } from '../../data/flakeprintData';
 
@@ -18,6 +19,17 @@ interface LeftRailProps {
   onOpenProject: (projectId: string) => void;
 }
 
+const PROXY_ACCOUNT = {
+  name: 'Abhirup Sarkar',
+  handle: '@abhirup-glich',
+  email: 'abhirupsarkar2jp@gmail.com',
+  avatarUrl: 'https://github.com/abhirup-glich.png',
+  org: 'BlaZe08-Dev',
+  plan: 'GitHub Pro · Connected',
+  scopes: 'repo, workflow, read:org',
+  endpoint: 'api.github.com',
+};
+
 export function LeftRail({
   view,
   setView,
@@ -32,6 +44,9 @@ export function LeftRail({
   setProjFilterOpen,
   onOpenProject,
 }: LeftRailProps) {
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
   return (
     <aside className="left-rail">
       <div>
@@ -226,21 +241,83 @@ export function LeftRail({
         </div>
       </div>
 
-      {openedProjectId !== null && (
-        <button
-          type="button"
-          className="new-space-btn"
-          onClick={() => setView('quickstart')}
-          title="Add Workflow"
-        >
-          <span className="rail-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3V13M3 8H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="rail-label">Add Workflow</span>
-        </button>
-      )}
+      <div className="rail-bottom">
+        {openedProjectId !== null && (
+          <button
+            type="button"
+            className="new-space-btn"
+            onClick={() => setView('quickstart')}
+            title="Add Workflow"
+          >
+            <span className="rail-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="rail-label">Add Workflow</span>
+          </button>
+        )}
+
+        <div className="account-section">
+          {accountOpen && (
+            <div className="account-popover rail-label-block">
+              <div className="account-pop-row">
+                <span>Email</span>
+                <code>{PROXY_ACCOUNT.email}</code>
+              </div>
+              <div className="account-pop-row">
+                <span>Org</span>
+                <code>{PROXY_ACCOUNT.org}</code>
+              </div>
+              <div className="account-pop-row">
+                <span>Scopes</span>
+                <code>{PROXY_ACCOUNT.scopes}</code>
+              </div>
+              <div className="account-pop-row">
+                <span>API</span>
+                <code>{PROXY_ACCOUNT.endpoint}</code>
+              </div>
+              <button
+                type="button"
+                className="account-signout-btn"
+                onClick={() => {
+                  setAccountOpen(false);
+                  setView('landing');
+                }}
+              >
+                Sign out
+              </button>
+            </div>
+          )}
+
+          <button
+            type="button"
+            className="account-btn"
+            onClick={() => setAccountOpen((o) => !o)}
+            title={`${PROXY_ACCOUNT.name} (${PROXY_ACCOUNT.handle})`}
+            aria-expanded={accountOpen}
+          >
+            <span className="account-avatar-wrap">
+              {!avatarFailed ? (
+                <img
+                  src={PROXY_ACCOUNT.avatarUrl}
+                  alt={PROXY_ACCOUNT.handle}
+                  className="account-avatar-img"
+                  onError={() => setAvatarFailed(true)}
+                />
+              ) : (
+                <span className="account-avatar-fallback">AG</span>
+              )}
+              <span className="account-online-dot" aria-hidden="true" />
+            </span>
+
+            <span className="rail-label account-meta">
+              <span className="account-name">{PROXY_ACCOUNT.name}</span>
+              <span className="account-sub">{PROXY_ACCOUNT.handle} · {PROXY_ACCOUNT.plan}</span>
+            </span>
+          </button>
+        </div>
+      </div>
     </aside>
   );
 }
