@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import flakeprintLogo from './assets/flakeprint-logo.png';
 import { PipelineScrollytelling } from './components/PipelineScrollytelling';
 import { ACTION_INPUTS, PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
@@ -107,7 +108,7 @@ export function App() {
   }
 
   function openProjectOverview(projectId: string) {
-    if (view === 'home') {
+    if (view !== 'project' || openedProjectId !== projectId) {
       triggerPageLoader(() => {
         setOpenedProjectId(projectId);
         setView('project');
@@ -123,15 +124,19 @@ export function App() {
     setView('home');
   }
 
-  const loaderOverlay = isPageLoading ? (
-    <div className="page-loader-overlay" role="status" aria-label="Loading page">
-      <div className="tri-spinner" aria-hidden="true">
-        <span className="tri-ring black" />
-        <span className="tri-ring rose" />
-        <span className="tri-ring lime" />
-      </div>
-    </div>
-  ) : null;
+  const loaderOverlay = isPageLoading
+    ? createPortal(
+        <div className="page-loader-overlay" role="status" aria-label="Loading page">
+          <div className="tri-spinner" aria-hidden="true">
+            <span className="tri-ring black" />
+            <span className="tri-ring rose" />
+            <span className="tri-ring lime" />
+          </div>
+          <span className="page-loader-text">Loading Flakeprint…</span>
+        </div>,
+        document.body,
+      )
+    : null;
 
   if (view === 'landing') {
     return (
