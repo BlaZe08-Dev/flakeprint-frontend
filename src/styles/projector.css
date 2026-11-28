@@ -2822,7 +2822,7 @@ pre {
   }
 }
 
-/* 2-Second Tri-Color Page Transition Loader */
+/* 1-Second Fingerprint-Inspired Tri-Color Page Transition Loader */
 .page-loader-overlay {
   position: fixed;
   inset: 0;
@@ -2835,38 +2835,48 @@ pre {
   gap: 16px;
 }
 
-.tri-spinner {
-  position: relative;
-  width: 76px;
-  height: 76px;
+.fp-loader {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
 }
 
-.tri-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 5px solid transparent;
+.fp-ring-spin {
+  transform-origin: 44px 44px;
+  animation: triSpin 0.9s linear infinite;
 }
 
-.tri-ring.black {
-  border-top-color: #141414;
-  border-right-color: #141414;
-  animation: triSpin 0.85s linear infinite;
+.fp-ridge {
+  stroke-dasharray: 120;
+  animation: fpScan 1s ease-in-out infinite;
 }
 
-.tri-ring.rose {
-  inset: 10px;
-  border-bottom-color: #e11d48;
-  border-left-color: #e11d48;
-  animation: triSpinReverse 0.7s linear infinite;
+.fp-ridge.ridge-2 {
+  animation-delay: 0.12s;
 }
 
-.tri-ring.lime {
-  inset: 20px;
-  border-top-color: #ccff00;
-  border-left-color: #ccff00;
-  background: rgba(20, 20, 20, 0.08);
-  animation: triSpin 0.55s linear infinite;
+.fp-ridge.ridge-3 {
+  animation-delay: 0.24s;
+}
+
+.fp-ridge.ridge-4 {
+  animation-delay: 0.36s;
+}
+
+@keyframes fpScan {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.35;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0.35;
+  }
 }
 
 .page-loader-text {
@@ -2879,11 +2889,5 @@ pre {
 @keyframes triSpin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes triSpinReverse {
-  to {
-    transform: rotate(-360deg);
   }
 }
