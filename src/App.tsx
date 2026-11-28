@@ -371,14 +371,11 @@ export function App() {
       <aside className="left-rail">
         <div>
           <div className="brand-row">
-            <div className="brand-cube" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <circle cx="5" cy="5" r="2" fill="#FFFFFF" />
-                <circle cx="13" cy="5" r="2" fill="#FFFFFF" />
-                <circle cx="5" cy="13" r="2" fill="#FFFFFF" />
-                <circle cx="13" cy="13" r="2" fill="#FFFFFF" />
-              </svg>
-            </div>
+            <img
+              src={flakeprintLogo}
+              alt="Flakeprint logo"
+              style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+            />
             <span className="brand-name rail-label">Flakeprint</span>
           </div>
 

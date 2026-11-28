@@ -8,6 +8,7 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import './PipelineScrollytelling.css';
+import flakeprintLogo from '../assets/flakeprint-logo.png';
 
 interface PipelineScrollytellingProps {
   onSkip?: () => void;
@@ -448,12 +449,11 @@ function FlakeprintOverviewPanel({
         {/* Top Metadata Strip */}
         <div className="ps-fp-meta-bar">
           <div className="ps-fp-brand">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect width="24" height="24" rx="7" fill="#141414" />
-              <path d="M7 14C7 10.5 9.2 8 12 8C14.8 8 17 10.5 17 14" stroke="#CCFF00" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M9.5 15.5C9.5 12.6 10.6 11 12 11C13.4 11 14.5 12.6 14.5 15.5" stroke="#CCFF00" strokeWidth="1.8" strokeLinecap="round" />
-              <circle cx="12" cy="15.5" r="1.3" fill="#CCFF00" />
-            </svg>
+            <img
+              src={flakeprintLogo}
+              alt="Flakeprint logo"
+              style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover' }}
+            />
             <span>Flakeprint Overview</span>
           </div>
           <div className="ps-fp-chips ps-mono">
