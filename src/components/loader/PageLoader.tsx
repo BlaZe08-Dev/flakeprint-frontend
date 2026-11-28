@@ -4,54 +4,173 @@ export function PageLoader({ visible }: { visible: boolean }) {
   if (!visible) return null;
 
   return createPortal(
-    <div className="page-loader-overlay" role="status" aria-label="Loading page">
-      <div className="fp-loader" aria-hidden="true">
-        <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
-          {/* Outer rotating matte-black ring */}
+    <div className="page-loader-overlay" role="status" aria-label="Loading Flakeprint">
+      <div className="fp-logo-loader">
+        <svg
+          viewBox="0 0 220 220"
+          className="fp-logo-svg"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Outer rotating loader arc */}
           <circle
-            cx="44"
-            cy="44"
-            r="40"
+            cx="110"
+            cy="110"
+            r="100"
+            stroke="#141414"
+            strokeWidth="3"
+            strokeOpacity="0.12"
+          />
+          <circle
+            cx="110"
+            cy="110"
+            r="100"
             stroke="#141414"
             strokeWidth="3.5"
-            strokeDasharray="165 86"
             strokeLinecap="round"
-            className="fp-ring-spin"
+            strokeDasharray="160 470"
+            className="fp-outer-arc"
           />
-          {/* Inner dark backdrop */}
-          <circle cx="44" cy="44" r="33" fill="#141414" />
-
-          {/* Fingerprint ridge 1 (outermost) — Acid Lime */}
-          <path
-            d="M22 48 C22 33, 31 23, 44 23 C57 23, 66 33, 66 48 C66 54, 64 59, 61 63"
-            stroke="#CCFF00"
-            strokeWidth="3"
-            strokeLinecap="round"
-            className="fp-ridge ridge-1"
-          />
-          {/* Fingerprint ridge 2 — Crimson Rose */}
-          <path
-            d="M28 53 C28 38, 34 29, 44 29 C54 29, 60 38, 60 51 C60 57, 58 62, 54 66"
+          <circle
+            cx="110"
+            cy="110"
+            r="100"
             stroke="#E11D48"
-            strokeWidth="3"
+            strokeWidth="3.5"
             strokeLinecap="round"
-            className="fp-ridge ridge-2"
+            strokeDasharray="95 535"
+            strokeDashoffset="-220"
+            className="fp-outer-arc-rose"
           />
-          {/* Fingerprint ridge 3 — White / Off-white */}
+
+          {/* Crimson Rose Orbital Ring (behind head & laptop) */}
+          <g transform="rotate(-24 110 124)">
+            <ellipse
+              cx="110"
+              cy="124"
+              rx="86"
+              ry="24"
+              stroke="#141414"
+              strokeWidth="12"
+              strokeLinecap="round"
+              pathLength="100"
+              className="fp-stroke-draw fp-delay-1"
+            />
+            <ellipse
+              cx="110"
+              cy="124"
+              rx="86"
+              ry="24"
+              stroke="#E11D48"
+              strokeWidth="7"
+              strokeLinecap="round"
+              pathLength="100"
+              className="fp-stroke-draw fp-delay-1"
+            />
+          </g>
+
+          {/* White Cat-Eared Hood (animated black stroke) */}
           <path
-            d="M34 57 C34 43, 38 35, 44 35 C50 35, 54 43, 54 54 C54 60, 51 64, 47 67"
-            stroke="#FFFFFF"
-            strokeWidth="3"
-            strokeLinecap="round"
-            className="fp-ridge ridge-3"
+            d="M54 134 C44 114, 48 84, 62 68 L60 42 C60 36, 67 34, 73 39 L91 53 C103 49, 117 49, 129 53 L147 39 C153 34, 160 36, 160 42 L158 68 C172 84, 176 114, 166 134 Z"
+            fill="#FFFFFF"
+            stroke="#141414"
+            strokeWidth="4.2"
+            strokeLinejoin="round"
+            pathLength="100"
+            className="fp-stroke-draw"
           />
-          {/* Fingerprint core ridge — Acid Lime */}
-          <path
-            d="M40 60 C40 48, 41.5 41, 44 41 C46.5 41, 48 47, 48 56 C48 61, 45 64, 42 66"
-            stroke="#CCFF00"
+
+          {/* Matte Black Visor Face */}
+          <ellipse
+            cx="110"
+            cy="98"
+            rx="44"
+            ry="32"
+            fill="#141414"
+            stroke="#141414"
             strokeWidth="3"
+          />
+
+          {/* Acid Lime </> Code Symbols (animated stroke draw) */}
+          <g className="fp-code-group">
+            <path
+              d="M88 88 L75 98 L88 108"
+              stroke="#CCFF00"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength="100"
+              className="fp-stroke-draw fp-delay-2"
+            />
+            <path
+              d="M116 82 L104 114"
+              stroke="#CCFF00"
+              strokeWidth="6"
+              strokeLinecap="round"
+              pathLength="100"
+              className="fp-stroke-draw fp-delay-3"
+            />
+            <path
+              d="M132 88 L145 98 L132 108"
+              stroke="#CCFF00"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength="100"
+              className="fp-stroke-draw fp-delay-4"
+            />
+          </g>
+
+          {/* Acid Lime 4-Point Sparkle */}
+          <g className="fp-sparkle" style={{ transformOrigin: '175px 62px' }}>
+            <path
+              d="M175 44 C177 56, 181 60, 193 62 C181 64, 177 68, 175 80 C173 68, 169 64, 157 62 C169 60, 173 56, 175 44 Z"
+              fill="#CCFF00"
+              stroke="#141414"
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* Laptop Lid & Base (foreground) */}
+          <path
+            d="M55 130 H165 C169 130, 171 134, 170 139 L161 174 H59 L50 139 C49 134, 51 130, 55 130 Z"
+            fill="#FFFFFF"
+            stroke="#141414"
+            strokeWidth="4"
+            strokeLinejoin="round"
+            pathLength="100"
+            className="fp-stroke-draw fp-delay-1"
+          />
+          <path
+            d="M60 136 H160 L153 169 H67 Z"
+            fill="#141414"
+          />
+          {/* Laptop Base Lip */}
+          <path
+            d="M36 174 H184 C184 180, 178 183, 170 183 H50 C42 183, 36 180, 36 174 Z"
+            fill="#FFFFFF"
+            stroke="#141414"
+            strokeWidth="3.6"
+            strokeLinejoin="round"
+            pathLength="100"
+            className="fp-stroke-draw fp-delay-2"
+          />
+
+          {/* White Circle + Octocat Silhouette Stroke on Laptop Lid */}
+          <circle cx="110" cy="153" r="14" fill="#FFFFFF" />
+          <path
+            d="M104 166 V159 C100 158, 99 154, 101 150 L101 145 L105 147.5 C108 146.7, 112 146.7, 115 147.5 L119 145 L119 150 C121 154, 120 158, 116 159 V166"
+            fill="#141414"
+            stroke="#141414"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M104 161 C100 162, 99 159, 97 158"
+            stroke="#141414"
+            strokeWidth="2"
             strokeLinecap="round"
-            className="fp-ridge ridge-4"
           />
         </svg>
       </div>
