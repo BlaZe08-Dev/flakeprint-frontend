@@ -157,8 +157,17 @@ export function LeftRail({
 
           <div className="spaces-expanded">
             <div className="spaces-head">
-              <span>
-                Projects <span style={{ opacity: 0.7 }}>({sidebarProjects.length})</span>
+              <span
+                style={{
+                  background: 'var(--lime)',
+                  color: '#141414',
+                  border: '1.5px solid #141414',
+                  padding: '3px 10px',
+                  borderRadius: '999px',
+                  fontWeight: 700,
+                }}
+              >
+                Projects ({sidebarProjects.length})
               </span>
               <button
                 type="button"
