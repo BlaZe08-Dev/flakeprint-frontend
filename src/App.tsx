@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PageLoader } from './components/loader/PageLoader';
+import { MobileAppShell } from './components/mobile/MobileAppShell';
 import { LeftRail, type MainView } from './components/sidebar/LeftRail';
 import { AddWorkflowModal } from './components/workflow/AddWorkflowModal';
 import { PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
@@ -31,10 +32,18 @@ export function App() {
   const [importOpen, setImportOpen] = useState(false);
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 820px)').matches : false,
+  );
   const loaderTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 820px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
     return () => {
+      mq.removeEventListener('change', onChange);
       if (loaderTimerRef.current !== null) {
         window.clearTimeout(loaderTimerRef.current);
       }
@@ -142,6 +151,88 @@ export function App() {
           onGoHome={() => triggerPageLoader(() => setView('home'))}
           onGoInputs={() => setView('inputs')}
         />
+      </>
+    );
+  }
+
+  if (isMobile) {
+    return (
+      <>
+        <PageLoader visible={isPageLoading} />
+        <MobileAppShell
+          view={view}
+          setView={handleSetView}
+          openedProjectId={openedProjectId}
+          activeProject={activeProject}
+          projects={projects}
+          filteredProjects={filteredProjects}
+          search={search}
+          setSearch={setSearch}
+          projFilter={projFilter}
+          setProjFilter={setProjFilter}
+          filter={filter}
+          setFilter={setFilter}
+          filteredFindings={filteredFindings}
+          importOpen={importOpen}
+          setImportOpen={setImportOpen}
+          onImportProject={(name, suite, branch) => {
+            const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `proj-${Date.now()}`;
+            setProjects((prev) => [
+              {
+                id,
+                name,
+                suite: suite || 'ci.yml · default',
+                branch: branch || 'flakeprint-data',
+                healthyRate: 100,
+                confirmedFlaky: 0,
+                suspectedFlaky: 0,
+                broken: 0,
+                shards: 1,
+                lastRun: 'Just imported',
+                accent: 'white',
+              },
+              ...prev,
+            ]);
+            setImportOpen(false);
+          }}
+          onOpenWorkflow={() => setWorkflowOpen(true)}
+          onOpenProject={openProjectOverview}
+          onBackToHome={goBackToHome}
+          yamlSnippet={yamlSnippet}
+          resultsGlob={resultsGlob}
+          setResultsGlob={setResultsGlob}
+          mode={mode}
+          setMode={setMode}
+          dataBranch={dataBranch}
+          setDataBranch={setDataBranch}
+          copied={copied}
+          onCopyYaml={copyYaml}
+        />
+        {openedProjectId !== null && (
+          <AddWorkflowModal
+            open={workflowOpen}
+            activeProject={activeProject}
+            resultsGlob={resultsGlob}
+            setResultsGlob={setResultsGlob}
+            mode={mode}
+            setMode={setMode}
+            dataBranch={dataBranch}
+            setDataBranch={setDataBranch}
+            yamlSnippet={yamlSnippet}
+            copied={copied}
+            onCopy={copyYaml}
+            onClose={() => setWorkflowOpen(false)}
+            onSaveWorkflow={(suite, branch) => {
+              setProjects((prev) =>
+                prev.map((p) =>
+                  p.id === activeProject.id
+                    ? { ...p, suite, branch, shards: p.shards + 1 }
+                    : p,
+                ),
+              );
+            }}
+          />
+        )}
       </>
     );
   }
