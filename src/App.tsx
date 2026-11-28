@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import flakeprintLogo from './assets/flakeprint-logo.png';
-import { DeveloperStory } from './components/DeveloperStory';
+import { PipelineScrollytelling } from './components/PipelineScrollytelling';
 import { ACTION_INPUTS, PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
 
 type MainView = 'landing' | 'dark-landing' | 'home' | 'project' | 'quickstart' | 'inputs';
@@ -186,7 +186,7 @@ export function App() {
             </div>
           </section>
 
-          <DeveloperStory
+          <PipelineScrollytelling
             onSkip={() => {
               document.getElementById('landing-capabilities')?.scrollIntoView({ behavior: 'smooth' });
             }}
@@ -321,7 +321,7 @@ export function App() {
             </div>
           </section>
 
-          <DeveloperStory
+          <PipelineScrollytelling
             onSkip={() => {
               document.getElementById('dark-capabilities')?.scrollIntoView({ behavior: 'smooth' });
             }}
