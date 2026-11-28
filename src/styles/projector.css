@@ -2031,6 +2031,40 @@ pre {
   margin-top: 4px;
 }
 
+.feed-card.rose-theme {
+  background: var(--crimson-soft);
+  border-color: #f4b8c8;
+  color: var(--ink);
+}
+
+.feed-card.rose-theme .feed-row {
+  border-top-color: rgba(214, 51, 92, 0.16);
+}
+
+.feed-card.rose-theme .rose-badge {
+  background: #ffffff;
+  color: #e11d48;
+}
+
+.feed-card.dark-theme {
+  background: #141414;
+  border-color: #262b30;
+  color: #ffffff;
+}
+
+.feed-card.dark-theme .feed-title {
+  color: #ffffff;
+}
+
+.feed-card.dark-theme .contrib-avatar {
+  background: var(--lime);
+  color: #141414;
+}
+
+.feed-card.dark-theme .feed-extra {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 /* Live Stress & Check Logs Card (Project Right Rail) */
 .live-logs-card {
   border-radius: var(--radius-xl);

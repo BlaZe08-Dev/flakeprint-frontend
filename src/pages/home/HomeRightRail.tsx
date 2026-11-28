@@ -55,10 +55,10 @@ export function HomeRightRail() {
         </div>
       </div>
 
-      <div className="feed-card" tabIndex={0}>
+      <div className="feed-card rose-theme" tabIndex={0}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div className="feed-title">Recent Failures</div>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink-muted)' }}>5 events</span>
+          <span style={{ fontSize: '11px', fontWeight: 700, color: '#e11d48' }}>5 events</span>
         </div>
         <div className="feed-scroll-body">
           <div className="feed-row">
@@ -124,17 +124,17 @@ export function HomeRightRail() {
         </div>
       </div>
 
-      <div className="feed-card" tabIndex={0}>
+      <div className="feed-card dark-theme" tabIndex={0}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div className="feed-title">Active Contributors</div>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink-muted)' }}>4 active</span>
+          <span style={{ fontSize: '11px', fontWeight: 700, color: '#ccff00' }}>4 active</span>
         </div>
         <div className="feed-scroll-body">
           <div className="contrib-row">
             <div className="contrib-avatar">RS</div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@raunaksahahere</div>
-              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Maintainer · 4 projects</div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.68)' }}>Maintainer · 4 projects</div>
               <div className="feed-extra">
                 Last push: <code>a84f91c</code> · 14 shards verified
               </div>
@@ -144,7 +144,7 @@ export function HomeRightRail() {
             <div className="contrib-avatar">FP</div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@flakeprint-bot</div>
-              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Shard writer · flakeprint-data</div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.68)' }}>Shard writer · flakeprint-data</div>
               <div className="feed-extra">
                 Appended 37 gzip NDJSON shards · 0 conflicts
               </div>
@@ -154,7 +154,7 @@ export function HomeRightRail() {
             <div className="contrib-avatar">AB</div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@abhirup-glich</div>
-              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Core UI · flakeprint-frontend</div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.68)' }}>Core UI · flakeprint-frontend</div>
               <div className="feed-extra">
                 Updated pipeline scrollytelling &amp; overview UI
               </div>
@@ -164,7 +164,7 @@ export function HomeRightRail() {
             <div className="contrib-avatar">CI</div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@github-actions</div>
-              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Runner · ubuntu-latest | node-24</div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.68)' }}>Runner · ubuntu-latest | node-24</div>
               <div className="feed-extra">
                 223/223 checks · Docker stress matrix active
               </div>
