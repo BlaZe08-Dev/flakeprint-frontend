@@ -102,7 +102,7 @@ export function ProjectOverviewPage({
       <div className="cards-3">
         <button
           type="button"
-          className={`metric-card pink${expandedId === 'new-failure' ? ' selected' : ''}`}
+          className={`metric-card tracked-crimson-card${expandedId === 'new-failure' ? ' selected' : ''}`}
           onClick={() => setExpandedId('new-failure')}
         >
           <div className="card-kicker">New failure</div>
@@ -115,7 +115,7 @@ export function ProjectOverviewPage({
 
         <button
           type="button"
-          className={`metric-card${expandedId === 'broken' ? ' selected' : ''}`}
+          className={`metric-card tracked-crimson-card${expandedId === 'broken' ? ' selected' : ''}`}
           onClick={() => setExpandedId('broken')}
         >
           <div className="card-kicker">Broken</div>
@@ -128,7 +128,7 @@ export function ProjectOverviewPage({
 
         <button
           type="button"
-          className={`metric-card${expandedId === 'recovering' ? ' selected' : ''}`}
+          className={`metric-card tracked-crimson-card${expandedId === 'recovering' ? ' selected' : ''}`}
           onClick={() => setExpandedId('recovering')}
         >
           <div className="card-kicker">Recovering</div>
