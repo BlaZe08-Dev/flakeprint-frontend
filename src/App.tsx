@@ -26,6 +26,8 @@ export function App() {
   const [mode, setMode] = useState<'both' | 'record' | 'analyze'>('both');
   const [dataBranch, setDataBranch] = useState('flakeprint-data');
   const [copied, setCopied] = useState(false);
+  const [projects, setProjects] = useState(PROJECTS);
+  const [importOpen, setImportOpen] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(false);
   const loaderTimerRef = useRef<number | null>(null);
 
@@ -49,16 +51,16 @@ export function App() {
     }, 1000);
   }
 
-  const activeProject = PROJECTS.find((p) => p.id === openedProjectId) ?? PROJECTS[0];
+  const activeProject = projects.find((p) => p.id === openedProjectId) ?? projects[0];
 
-  const sidebarProjects = PROJECTS.filter((p) => {
+  const sidebarProjects = projects.filter((p) => {
     if (projFilter === 'flaky') return p.confirmedFlaky + p.suspectedFlaky > 0;
     if (projFilter === 'broken') return p.broken > 0;
     if (projFilter === 'healthy') return p.healthyRate >= 90;
     return true;
   });
 
-  const filteredProjects = PROJECTS.filter((p) => {
+  const filteredProjects = projects.filter((p) => {
     const q = search.trim().toLowerCase();
     return !q || p.name.toLowerCase().includes(q) || p.suite.toLowerCase().includes(q);
   });
@@ -180,6 +182,17 @@ export function App() {
               />
             </div>
 
+            {view === 'home' && (
+              <button
+                type="button"
+                className="new-space-btn"
+                style={{ width: 'auto', padding: '9px 18px' }}
+                onClick={() => setImportOpen((o) => !o)}
+              >
+                + Import Projects
+              </button>
+            )}
+
             {openedProjectId !== null && (
               <button
                 type="button"
@@ -195,6 +208,29 @@ export function App() {
           {view === 'home' && (
             <HomePage
               filteredProjects={filteredProjects}
+              totalProjects={projects.length}
+              importOpen={importOpen}
+              onCloseImport={() => setImportOpen(false)}
+              onImportProject={(name, suite, branch) => {
+                const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `proj-${Date.now()}`;
+                setProjects((prev) => [
+                  {
+                    id,
+                    name,
+                    suite: suite || 'ci.yml · default',
+                    branch: branch || 'flakeprint-data',
+                    healthyRate: 100,
+                    confirmedFlaky: 0,
+                    suspectedFlaky: 0,
+                    broken: 0,
+                    shards: 1,
+                    lastRun: 'Just imported',
+                    accent: 'white',
+                  },
+                  ...prev,
+                ]);
+                setImportOpen(false);
+              }}
               onOpenProject={openProjectOverview}
             />
           )}

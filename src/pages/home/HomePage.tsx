@@ -1,13 +1,90 @@
-import { PROJECTS, STATE_SPECS, type ProjectSummary } from '../../data/flakeprintData';
+import { useState } from 'react';
+import { STATE_SPECS, type ProjectSummary } from '../../data/flakeprintData';
 
 interface HomePageProps {
   filteredProjects: ProjectSummary[];
+  totalProjects: number;
+  importOpen: boolean;
+  onCloseImport: () => void;
+  onImportProject: (name: string, suite: string, branch: string) => void;
   onOpenProject: (projectId: string) => void;
 }
 
-export function HomePage({ filteredProjects, onOpenProject }: HomePageProps) {
+export function HomePage({
+  filteredProjects,
+  totalProjects,
+  importOpen,
+  onCloseImport,
+  onImportProject,
+  onOpenProject,
+}: HomePageProps) {
+  const [repoName, setRepoName] = useState('');
+  const [suiteName, setSuiteName] = useState('ci.yml · unit');
+  const [branchName, setBranchName] = useState('flakeprint-data');
+
+  function handleImportSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = repoName.trim();
+    if (!trimmed) return;
+    onImportProject(trimmed, suiteName.trim(), branchName.trim());
+    setRepoName('');
+  }
+
   return (
     <>
+      {importOpen && (
+        <section className="panel-white" style={{ marginBottom: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+            <h2 className="block-title" style={{ margin: 0 }}>
+              Import Project
+            </h2>
+            <button type="button" className="tab-pill" onClick={onCloseImport}>
+              Cancel
+            </button>
+          </div>
+          <form onSubmit={handleImportSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', alignItems: 'end' }}>
+            <div className="field-group" style={{ marginBottom: 0 }}>
+              <label className="field-label" htmlFor="imp-repo">
+                Repository / Project Name
+              </label>
+              <input
+                id="imp-repo"
+                className="field-input"
+                placeholder="e.g. my-org/web-app"
+                value={repoName}
+                onChange={(e) => setRepoName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="field-group" style={{ marginBottom: 0 }}>
+              <label className="field-label" htmlFor="imp-suite">
+                Workflow / Suite
+              </label>
+              <input
+                id="imp-suite"
+                className="field-input"
+                value={suiteName}
+                onChange={(e) => setSuiteName(e.target.value)}
+              />
+            </div>
+            <div className="field-group" style={{ marginBottom: 0 }}>
+              <label className="field-label" htmlFor="imp-branch">
+                Data Branch
+              </label>
+              <input
+                id="imp-branch"
+                className="field-input"
+                value={branchName}
+                onChange={(e) => setBranchName(e.target.value)}
+              />
+            </div>
+            <button type="submit" className="tab-pill active" style={{ height: '38px', justifyContent: 'center' }}>
+              Import Project
+            </button>
+          </form>
+        </section>
+      )}
+
       <div className="greeting-row">
         <div>
           <h1 className="greeting-title">Projects Home</h1>
@@ -19,7 +96,7 @@ export function HomePage({ filteredProjects, onOpenProject }: HomePageProps) {
           <div className="counter-item">
             <span className="counter-arrow">↗</span>
             <span>
-              Projects<span className="counter-sup">({PROJECTS.length})</span>
+              Projects<span className="counter-sup">({totalProjects})</span>
             </span>
           </div>
           <div className="counter-item">
