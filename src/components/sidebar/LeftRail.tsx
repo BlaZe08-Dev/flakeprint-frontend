@@ -34,11 +34,11 @@ export function LeftRail({
   view,
   setView,
   openedProjectId,
-  activeProject,
+  activeProject: _activeProject,
   sidebarProjects,
   projFilter,
   setProjFilter,
-  projMenuOpen,
+  projMenuOpen: _projMenuOpen,
   setProjMenuOpen,
   projFilterOpen,
   setProjFilterOpen,
@@ -157,31 +157,13 @@ export function LeftRail({
 
           <div className="spaces-expanded">
             <div className="spaces-head">
-              <span>Projects</span>
-              <span>{sidebarProjects.length}</span>
-            </div>
-            <div className="proj-controls-row">
-              <button
-                type="button"
-                className="proj-dropdown-btn"
-                onClick={() => {
-                  setProjFilterOpen(false);
-                  setProjMenuOpen((o) => !o);
-                }}
-                aria-expanded={projMenuOpen}
-              >
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {openedProjectId ? activeProject.name : 'Select project'}
-                </span>
-                <span>{projMenuOpen ? '⌃' : '⌄'}</span>
-              </button>
+              <span>
+                Projects <span style={{ opacity: 0.7 }}>({sidebarProjects.length})</span>
+              </span>
               <button
                 type="button"
                 className={`proj-filter-btn${projFilter !== 'all' || projFilterOpen ? ' active' : ''}`}
-                onClick={() => {
-                  setProjMenuOpen(false);
-                  setProjFilterOpen((o) => !o);
-                }}
+                onClick={() => setProjFilterOpen((o) => !o)}
                 title="Filter projects"
                 aria-label="Filter projects"
                 aria-expanded={projFilterOpen}
@@ -193,7 +175,7 @@ export function LeftRail({
             </div>
 
             {projFilterOpen && (
-              <div className="proj-dropdown-menu" role="menu" aria-label="Project filters">
+              <div className="proj-dropdown-menu" role="menu" aria-label="Project filters" style={{ marginBottom: '8px' }}>
                 {[
                   { id: 'all', label: 'All projects' },
                   { id: 'flaky', label: 'Has flaky tests' },
@@ -209,7 +191,6 @@ export function LeftRail({
                     onClick={() => {
                       setProjFilter(opt.id as 'all' | 'flaky' | 'broken' | 'healthy');
                       setProjFilterOpen(false);
-                      setProjMenuOpen(true);
                     }}
                   >
                     {opt.label}
@@ -218,9 +199,10 @@ export function LeftRail({
               </div>
             )}
 
-            {projMenuOpen && (
-              <div className="proj-dropdown-menu" role="listbox" aria-label="Projects list">
-                {sidebarProjects.map((p) => (
+            <div className="proj-dropdown-menu" role="listbox" aria-label="Projects list">
+              {[...sidebarProjects]
+                .sort((a, b) => (a.id === openedProjectId ? -1 : b.id === openedProjectId ? 1 : 0))
+                .map((p) => (
                   <button
                     key={p.id}
                     type="button"
@@ -235,8 +217,7 @@ export function LeftRail({
                     {p.name}
                   </button>
                 ))}
-              </div>
-            )}
+            </div>
           </div>
         </div>
       </div>

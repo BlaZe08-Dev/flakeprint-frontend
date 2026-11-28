@@ -175,22 +175,25 @@ pre {
 }
 
 .proj-filter-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-stone);
-  color: var(--ink);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid #141414;
+  background: var(--lime);
+  color: #141414;
   display: grid;
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.proj-filter-btn:hover {
+  transform: scale(1.06);
 }
 
 .proj-filter-btn.active {
-  background: var(--ink);
-  color: var(--bg-white);
-  border-color: var(--ink);
+  box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.18);
 }
 
 .proj-dropdown-menu {
