@@ -62,7 +62,7 @@ export function ProjectOverviewPage({
       <div className="cards-3">
         <button
           type="button"
-          className={`metric-card${expandedId === 'confirmed-flaky' ? ' selected' : ''}`}
+          className={`metric-card flake-dark-card${expandedId === 'confirmed-flaky' ? ' selected' : ''}`}
           onClick={() => setExpandedId('confirmed-flaky')}
         >
           <div className="card-kicker">Confirmed flaky · Sample run</div>
@@ -75,7 +75,7 @@ export function ProjectOverviewPage({
 
         <button
           type="button"
-          className={`metric-card lime${expandedId === 'suspected-flaky' ? ' selected' : ''}`}
+          className={`metric-card flake-dark-card${expandedId === 'suspected-flaky' ? ' selected' : ''}`}
           onClick={() => setExpandedId('suspected-flaky')}
         >
           <div className="card-kicker">Suspected flaky · Surefire</div>
@@ -86,7 +86,7 @@ export function ProjectOverviewPage({
           <div className="card-foot-pill tabular">Intra-run retry</div>
         </button>
 
-        <div className="metric-card" style={{ cursor: 'default' }}>
+        <div className="metric-card flake-dark-card" style={{ cursor: 'default' }}>
           <div className="card-kicker">Retry overhead · Current commit</div>
           <div className="card-main-row">
             <div className="card-name">CI time wasted</div>
