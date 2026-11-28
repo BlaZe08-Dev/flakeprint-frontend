@@ -111,9 +111,6 @@ export function App() {
             <button type="button" className="tab-pill" onClick={() => setView('home')}>
               Projects Home
             </button>
-            <button type="button" className="tab-pill" onClick={() => setView('quickstart')}>
-              Quickstart YAML
-            </button>
             <button type="button" className="tab-pill active" onClick={() => setView('home')}>
               Open Dashboard
             </button>
@@ -148,9 +145,9 @@ export function App() {
                   type="button"
                   className="tab-pill"
                   style={{ border: '1.5px solid rgba(255,255,255,0.24)', color: '#ffffff', padding: '12px 20px' }}
-                  onClick={() => setView('quickstart')}
+                  onClick={() => setView('inputs')}
                 >
-                  Configure Action YAML
+                  View Action Inputs
                 </button>
               </div>
               <div className="landing-hero-note">
@@ -272,22 +269,37 @@ export function App() {
               <span className="rail-label">Home</span>
             </button>
             {openedProjectId !== null && (
-              <button
-                type="button"
-                className={`rail-btn${view === 'project' ? ' active' : ''}`}
-                onClick={() => setView('project')}
-                title="Project Overview"
-              >
-                <span className="rail-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                    <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                    <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                    <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                </span>
-                <span className="rail-label">Project Overview</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={`rail-btn${view === 'project' ? ' active' : ''}`}
+                  onClick={() => setView('project')}
+                  title="Project Overview"
+                >
+                  <span className="rail-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+                    </svg>
+                  </span>
+                  <span className="rail-label">Project Overview</span>
+                </button>
+                <button
+                  type="button"
+                  className={`rail-btn${view === 'quickstart' ? ' active' : ''}`}
+                  onClick={() => setView('quickstart')}
+                  title="Quickstart YAML"
+                >
+                  <span className="rail-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M5 4L2 8L5 12M11 4L14 8L11 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="rail-label">Quickstart YAML</span>
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -302,19 +314,6 @@ export function App() {
                 </svg>
               </span>
               <span className="rail-label">Landing Page</span>
-            </button>
-            <button
-              type="button"
-              className={`rail-btn${view === 'quickstart' ? ' active' : ''}`}
-              onClick={() => setView('quickstart')}
-              title="Quickstart YAML"
-            >
-              <span className="rail-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M5 4L2 8L5 12M11 4L14 8L11 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <span className="rail-label">Quickstart YAML</span>
             </button>
             <button
               type="button"
@@ -434,19 +433,21 @@ export function App() {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="new-space-btn"
-          onClick={() => setView('quickstart')}
-          title="Add Workflow"
-        >
-          <span className="rail-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3V13M3 8H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="rail-label">Add Workflow</span>
-        </button>
+        {openedProjectId !== null && (
+          <button
+            type="button"
+            className="new-space-btn"
+            onClick={() => setView('quickstart')}
+            title="Add Workflow"
+          >
+            <span className="rail-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="rail-label">Add Workflow</span>
+          </button>
+        )}
       </aside>
 
       {/* Center Stone Canvas */}
@@ -469,14 +470,16 @@ export function App() {
             />
           </div>
 
-          <button
-            type="button"
-            className="new-space-btn"
-            style={{ width: 'auto', padding: '9px 18px' }}
-            onClick={() => setView('quickstart')}
-          >
-            + Add Workflow
-          </button>
+          {openedProjectId !== null && (
+            <button
+              type="button"
+              className="new-space-btn"
+              style={{ width: 'auto', padding: '9px 18px' }}
+              onClick={() => setView('quickstart')}
+            >
+              + Add Workflow
+            </button>
+          )}
         </div>
 
         {view === 'home' && (
@@ -785,11 +788,11 @@ export function App() {
           </>
         )}
 
-        {view === 'quickstart' && (
+        {view === 'quickstart' && openedProjectId !== null && (
           <section className="panel-white">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <h2 className="block-title" style={{ margin: 0 }}>
-                Add Flakeprint to GitHub Actions
+                Add Flakeprint to GitHub Actions — {activeProject.name}
               </h2>
               <button type="button" className="tab-pill active" onClick={copyYaml}>
                 {copied ? 'Copied YAML' : 'Copy YAML'}
