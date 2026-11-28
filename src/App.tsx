@@ -46,7 +46,7 @@ export function App() {
     loaderTimerRef.current = window.setTimeout(() => {
       setIsPageLoading(false);
       loaderTimerRef.current = null;
-    }, 2000);
+    }, 1000);
   }
 
   const activeProject = PROJECTS.find((p) => p.id === openedProjectId) ?? PROJECTS[0];
