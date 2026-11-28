@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ProjectSummary } from '../../data/flakeprintData';
 
 const ATTEMPT_DAYS = [
@@ -29,6 +31,17 @@ export function ProjectRightRail({
   activeDayIdx,
   setActiveDayIdx,
 }: ProjectRightRailProps) {
+  const [logsFullscreen, setLogsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!logsFullscreen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setLogsFullscreen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [logsFullscreen]);
+
   return (
     <>
       <div className="stat-card lime" tabIndex={0}>
@@ -131,10 +144,23 @@ export function ProjectRightRail({
         </div>
       </div>
 
-      <div className="live-logs-card" tabIndex={0}>
+      <div className="live-logs-card">
         <div className="live-logs-head">
           <span style={{ fontSize: '14px', fontWeight: 700 }}>Live Stress &amp; Check Logs</span>
-          <span className="live-logs-badge">● LIVE</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span className="live-logs-badge">● LIVE</span>
+            <button
+              type="button"
+              className="live-logs-fs-btn"
+              onClick={() => setLogsFullscreen(true)}
+              title="Open logs in full screen"
+              aria-label="Open logs in full screen"
+            >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div className="live-logs-list">
           {LIVE_LOGS.map((log, i) => (
@@ -162,6 +188,61 @@ export function ProjectRightRail({
           </div>
         </div>
       </div>
+
+      {logsFullscreen &&
+        createPortal(
+          <div
+            className="live-logs-fs-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full screen live stress and check logs"
+            onClick={() => setLogsFullscreen(false)}
+          >
+            <div className="live-logs-fs-panel" onClick={(e) => e.stopPropagation()}>
+              <div className="live-logs-head">
+                <div>
+                  <div style={{ fontSize: '18px', fontWeight: 700 }}>
+                    Live Stress &amp; Check Logs — {activeProject.name}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)', marginTop: '2px' }}>
+                    {activeProject.suite} · Branch: <code>{activeProject.branch}</code>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span className="live-logs-badge">● LIVE</span>
+                  <button
+                    type="button"
+                    className="live-logs-fs-close"
+                    onClick={() => setLogsFullscreen(false)}
+                  >
+                    ✕ Close
+                  </button>
+                </div>
+              </div>
+
+              <div className="live-logs-fs-list">
+                {LIVE_LOGS.map((log, i) => (
+                  <div key={`fs-${log.time}-${i}`} className="live-log-row" style={{ padding: '12px 14px', fontSize: '13px' }}>
+                    <div className="live-log-top">
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                        <span className={`live-log-tag ${log.tone}`}>{log.kind}</span>
+                        <span className={`live-log-tag ${log.tone}`}>{log.status}</span>
+                        <code style={{ fontSize: '13px', color: '#ffffff' }}>{log.msg}</code>
+                      </span>
+                      <span className="tabular" style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
+                        {log.time}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.72)', marginTop: '6px' }}>
+                      <code>{activeProject.name}</code> · {log.detail}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
 
       <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
         <div style={{ fontSize: '13px', fontWeight: 600 }}>Attempts compared:</div>
