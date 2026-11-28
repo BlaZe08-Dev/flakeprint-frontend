@@ -56,9 +56,9 @@ function DeveloperLaptopStage({
   const dummy = useSpring(staticScene === 1 ? 0.14 : staticScene === 2 ? 0.3 : 0.52);
   const p = progress ?? dummy;
 
-  // Camera zoom: zooms smoothly into the laptop screen during Scene 1, holds nicely for 2-3
-  const cameraScale = useTransform(p, [0, 0.14, 0.4, 0.6], [1, 1.24, 1.22, 1.18]);
-  const cameraX = useTransform(p, [0, 0.14, 0.4, 0.6], [0, -34, -30, -24]);
+  // Camera zoom: zooms smoothly into the laptop screen during Scene 1, holds nicely for 2-3 without clipping developer
+  const cameraScale = useTransform(p, [0, 0.14, 0.4, 0.6], [1, 1.13, 1.11, 1.09]);
+  const cameraX = useTransform(p, [0, 0.14, 0.4, 0.6], [0, -12, -10, -8]);
   const cameraY = useTransform(p, [0, 0.14, 0.4, 0.6], [0, 4, 4, 2]);
 
   // Developer expression states
@@ -253,13 +253,13 @@ function DeveloperLaptopStage({
             {/* Terminal Log Body */}
             <rect x="236" y="160" width="368" height="154" rx="10" fill="#0D0D0F" stroke="#27272A" strokeWidth="1" />
 
-            <text x="250" y="180" fill="#A1A1AA" fontSize="10" className="ps-mono">
+            <text x="248" y="180" fill="#A1A1AA" fontSize="9.8" className="ps-mono">
               $ npx vitest run demo/test/checkout.test.ts
             </text>
-            <text x="250" y="198" fill="#FFFFFF" fontSize="10.5" fontWeight="600" className="ps-mono">
+            <text x="248" y="198" fill="#FFFFFF" fontSize="9.8" fontWeight="600" className="ps-mono">
               demo/test/checkout.test.ts &gt; retries payment token refresh
             </text>
-            <text x="250" y="215" fill="#71717A" fontSize="9.5" className="ps-mono">
+            <text x="248" y="215" fill="#71717A" fontSize="9.5" className="ps-mono">
               commit: a84f91c · branch: main · runner: ubuntu-latest
             </text>
 
@@ -865,7 +865,7 @@ export function PipelineScrollytelling({ onSkip }: PipelineScrollytellingProps) 
 
             {/* Stage Body */}
             <div className="ps-stage-body">
-              {/* SCENES 1–3 LAYER */}
+              {/* SCENES 1–3 LAYER (Full Horizontal Width) */}
               <motion.div
                 className="ps-layer"
                 style={{
@@ -874,60 +874,63 @@ export function PipelineScrollytelling({ onSkip }: PipelineScrollytellingProps) 
                   pointerEvents: splitPointerEvents,
                 }}
               >
-                <div className="ps-split-grid">
-                  {/* Left Narrative Copy Column */}
-                  <div className="ps-copy-col">
-                    {/* Scene 1 Copy */}
-                    <motion.article
-                      className="ps-copy-card"
+                <div className="ps-full-stage">
+                  {/* Compact Top Narrative Strip */}
+                  <div className="ps-caption-strip">
+                    {/* Scene 1 Caption */}
+                    <motion.div
+                      className="ps-caption-item"
                       style={{ opacity: copy1Opacity, y: copy1Y }}
                     >
-                      <span className="ps-copy-tag ps-mono">01 · First Run</span>
-                      <h3 className="ps-copy-heading">The Developer &amp; First Run</h3>
-                      <p className="ps-copy-quote">
-                        “A developer pushes clean code and triggers the CI pipeline...”
-                      </p>
-                      <div className="ps-copy-meta ps-mono">
-                        <span className="ps-meta-pill">ci.yml</span>
-                        <span className="ps-meta-pill">ubuntu-latest | x64 | node-24</span>
-                        <span className="ps-meta-pill">commit a84f91c</span>
+                      <div className="ps-caption-left">
+                        <span className="ps-copy-tag ps-mono">01 · First Run</span>
+                        <p className="ps-caption-quote">
+                          “A developer pushes clean code and triggers the CI pipeline...”
+                        </p>
                       </div>
-                    </motion.article>
+                      <div className="ps-caption-meta ps-mono">
+                        <span className="ps-meta-pill">ci.yml</span>
+                        <span className="ps-meta-pill">ubuntu-latest | node-24</span>
+                        <span className="ps-meta-pill">a84f91c</span>
+                      </div>
+                    </motion.div>
 
-                    {/* Scene 2 Copy */}
-                    <motion.article
-                      className="ps-copy-card"
+                    {/* Scene 2 Caption */}
+                    <motion.div
+                      className="ps-caption-item"
                       style={{ opacity: copy2Opacity, y: copy2Y }}
                     >
-                      <span className="ps-copy-tag rose ps-mono">02 · Unexpected Fail</span>
-                      <h3 className="ps-copy-heading">The Unexpected Failure</h3>
-                      <p className="ps-copy-quote">
-                        “The build fails out of nowhere—blocking the PR and breaking focus.”
-                      </p>
-                      <div className="ps-copy-meta ps-mono">
+                      <div className="ps-caption-left">
+                        <span className="ps-copy-tag rose ps-mono">02 · Unexpected Fail</span>
+                        <p className="ps-caption-quote">
+                          “The build fails out of nowhere—blocking the PR and breaking focus.”
+                        </p>
+                      </div>
+                      <div className="ps-caption-meta ps-mono">
                         <span className="ps-meta-pill rose">Attempt #1 · FAIL</span>
                         <span className="ps-meta-pill">run 14029184 #1</span>
                       </div>
-                    </motion.article>
+                    </motion.div>
 
-                    {/* Scene 3 Copy */}
-                    <motion.article
-                      className="ps-copy-card"
+                    {/* Scene 3 Caption */}
+                    <motion.div
+                      className="ps-caption-item"
                       style={{ opacity: copy3Opacity, y: copy3Y }}
                     >
-                      <span className="ps-copy-tag lime ps-mono">03 · The Flake</span>
-                      <h3 className="ps-copy-heading">Same Code, Different Result</h3>
-                      <p className="ps-copy-quote">
-                        “Nothing in the code changed. The exact same commit passes on retry—wasting CI minutes and trust.”
-                      </p>
-                      <div className="ps-copy-meta ps-mono">
-                        <span className="ps-meta-pill">0 lines changed · a84f91c</span>
+                      <div className="ps-caption-left">
+                        <span className="ps-copy-tag lime ps-mono">03 · The Flake</span>
+                        <p className="ps-caption-quote">
+                          “Nothing in the code changed. The exact same commit passes on retry—wasting CI minutes and trust.”
+                        </p>
+                      </div>
+                      <div className="ps-caption-meta ps-mono">
+                        <span className="ps-meta-pill">0 lines Δ · a84f91c</span>
                         <span className="ps-meta-pill lime">FAIL #1 → PASS #2</span>
                       </div>
-                    </motion.article>
+                    </motion.div>
                   </div>
 
-                  {/* Right Visual Stage (Developer + Matte-Black Laptop + Cursor) */}
+                  {/* Full-Width Visual Stage (Developer + Matte-Black Laptop + Cursor) */}
                   <div className="ps-visual-col">
                     <DeveloperLaptopStage progress={smoothProgress} />
                   </div>
