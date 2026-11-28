@@ -1,11 +1,11 @@
 import type { ProjectSummary } from '../../data/flakeprintData';
 
 const ATTEMPT_DAYS = [
-  { label: 'Run', num: '#1', tip: 'checkout.test.ts failed (fp_9a4c2e1b)', h1: 54, h2: 32, c1: '#161a1d', c2: '#d6335c' },
-  { label: 'Run', num: '#2', tip: 'checkout.test.ts passed on retry -> Flaky', h1: 38, h2: 68, c1: '#d6335c', c2: '#161a1d' },
-  { label: 'Run', num: '#3', tip: 'FAIL -> PASS · checkout.test.ts', h1: 72, h2: 36, c1: 'striped', c2: '#161a1d' },
-  { label: 'Run', num: '#4', tip: 'SessionStoreTest intra-run retry', h1: 48, h2: 44, c1: '#ccff00', c2: '#d6335c' },
-  { label: 'Run', num: '#5', tip: 'auth.test.ts 3rd consecutive failure', h1: 60, h2: 28, c1: '#d6335c', c2: '#161a1d' },
+  { label: 'Run', num: '#1', tip: 'checkout.test.ts failed (fp_9a4c2e1b)', h1: 54, h2: 32, c1: '#161a1d', c2: '#d6335c', pct: 63 },
+  { label: 'Run', num: '#2', tip: 'checkout.test.ts passed on retry -> Flaky', h1: 38, h2: 68, c1: '#d6335c', c2: '#161a1d', pct: 64 },
+  { label: 'Run', num: '#3', tip: 'FAIL -> PASS · checkout.test.ts', h1: 72, h2: 36, c1: 'striped', c2: '#161a1d', pct: 67 },
+  { label: 'Run', num: '#4', tip: 'SessionStoreTest intra-run retry', h1: 48, h2: 44, c1: '#ccff00', c2: '#d6335c', pct: 52 },
+  { label: 'Run', num: '#5', tip: 'auth.test.ts 3rd consecutive failure', h1: 60, h2: 28, c1: '#d6335c', c2: '#161a1d', pct: 32 },
 ];
 
 interface ProjectRightRailProps {
@@ -66,10 +66,10 @@ export function ProjectRightRail({
         </div>
       </div>
 
-      <div className="activity-box">
+      <div className="activity-box" tabIndex={0}>
         <div className="activity-head">
           <span style={{ fontSize: '16px', fontWeight: 600 }}>Attempt activity</span>
-          <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>Sample runs</span>
+          <span className="activity-pct-badge tabular">{ATTEMPT_DAYS[activeDayIdx].pct}% pass</span>
         </div>
 
         <div className="days-row">
@@ -90,6 +90,7 @@ export function ProjectRightRail({
           <div className="bars-cols">
             {ATTEMPT_DAYS.map((d, idx) => (
               <div key={d.num} className="bar-col">
+                <span className="bar-pct tabular">{d.pct}%</span>
                 <div
                   className={`bar-seg${d.c1 === 'striped' ? ' bar-striped' : ''}`}
                   style={{
@@ -110,6 +111,13 @@ export function ProjectRightRail({
             ))}
           </div>
           <div className="chart-tooltip">{ATTEMPT_DAYS[activeDayIdx].tip}</div>
+        </div>
+
+        <div className="stat-expand">
+          <div className="stat-big-value tabular">{ATTEMPT_DAYS[activeDayIdx].pct}%</div>
+          <div className="stat-detail-note">
+            Run {ATTEMPT_DAYS[activeDayIdx].num} · {ATTEMPT_DAYS[activeDayIdx].pct}% pass / {100 - ATTEMPT_DAYS[activeDayIdx].pct}% fail
+          </div>
         </div>
       </div>
 
