@@ -345,7 +345,7 @@ export function HomePage({
             key={spec.id}
             role="button"
             tabIndex={0}
-            className="work-row"
+            className="work-row finding-card"
             onClick={() => onOpenProject('flakeprint')}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') onOpenProject('flakeprint');
@@ -359,7 +359,42 @@ export function HomePage({
                 <div className="work-title">{spec.sampleTest.name}</div>
               </div>
               <span className="work-meta tabular">{spec.sampleTest.evidence.length} runs</span>
-              <span className="work-meta">View →</span>
+            </div>
+
+            <div className="finding-expand">
+              <div style={{ fontSize: '12.5px', color: 'var(--ink-muted)' }}>
+                {spec.sampleTest.explanation}
+              </div>
+              <table className="ev-table">
+                <thead>
+                  <tr>
+                    <th>Outcome</th>
+                    <th>Run / Attempt</th>
+                    <th>Relation</th>
+                    <th>Commit</th>
+                    <th>Fingerprint</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {spec.sampleTest.evidence.map((ev, i) => (
+                    <tr key={`${ev.runId}-${ev.runAttempt}-${i}`}>
+                      <td>
+                        <strong>{ev.outcome}</strong>
+                      </td>
+                      <td className="tabular">
+                        run {ev.runId} #{ev.runAttempt}
+                      </td>
+                      <td>{ev.relation}</td>
+                      <td>
+                        <code>{ev.sha}</code>
+                      </td>
+                      <td>
+                        <code>{ev.fingerprint}</code>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         ))}
