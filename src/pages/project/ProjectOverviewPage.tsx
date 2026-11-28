@@ -21,14 +21,45 @@ export function ProjectOverviewPage({
 }: ProjectOverviewPageProps) {
   return (
     <>
-      <div style={{ marginBottom: '12px' }}>
+      <div className="no-print" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
         <button
           type="button"
           className="tab-pill"
-          style={{ background: 'var(--bg-white)', border: '1px solid var(--border)', color: 'var(--ink)' }}
+          style={{
+            background: '#141414',
+            border: '1.5px solid #141414',
+            color: '#ffffff',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+          }}
           onClick={onBackToHome}
         >
-          ← Back to Projects
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13 8H3M3 8L7.5 3.5M3 8L7.5 12.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>Back to Projects</span>
+        </button>
+
+        <button
+          type="button"
+          className="tab-pill"
+          style={{
+            background: 'var(--lime)',
+            border: '1.5px solid #141414',
+            color: '#141414',
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '7px',
+          }}
+          onClick={() => window.print()}
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2V10M8 10L4.5 6.5M8 10L11.5 6.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M2.5 11.5V13.5H13.5V11.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>Export PDF Report</span>
         </button>
       </div>
 

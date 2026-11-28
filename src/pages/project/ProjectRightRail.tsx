@@ -243,13 +243,6 @@ export function ProjectRightRail({
           </div>,
           document.body,
         )}
-
-      <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
-        <div style={{ fontSize: '13px', fontWeight: 600 }}>Attempts compared:</div>
-        <div className="tabular" style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>
-          {activeProject.shards} shards on {activeProject.branch}
-        </div>
-      </div>
     </>
   );
 }
