@@ -8,6 +8,16 @@ const ATTEMPT_DAYS = [
   { label: 'Run', num: '#5', tip: 'auth.test.ts 3rd consecutive failure', h1: 60, h2: 28, c1: '#d6335c', c2: '#161a1d', pct: 32 },
 ];
 
+const LIVE_LOGS = [
+  { time: '23:24:12', kind: 'CHECK', status: 'PASS', tone: 'lime', msg: 'unit suite · 42/42 passing', detail: 'ubuntu-latest · x64 · node-24 · 1.8s' },
+  { time: '23:24:18', kind: 'STRESS', status: 'FAIL', tone: 'rose', msg: 'checkout.test.ts · run 1/10', detail: 'fp_9a4c2e1b · token refresh 503' },
+  { time: '23:24:21', kind: 'STRESS', status: 'FLAKY', tone: 'lime', msg: 'checkout.test.ts · run 2/10 PASS', detail: 'Same-commit flip caught (FAIL #1 -> PASS #2)' },
+  { time: '23:24:29', kind: 'CHECK', status: 'PASS', tone: 'lime', msg: 'shard.test.ts · recovery 2/5', detail: 'Needs 3 more passes for healthy' },
+  { time: '23:24:35', kind: 'STRESS', status: 'FAIL', tone: 'rose', msg: 'auth.test.ts · 3/3 consecutive', detail: 'fp_51f0a88d · broken-min-runs: 2' },
+  { time: '23:24:41', kind: 'CHECK', status: 'NEW', tone: 'rose', msg: 'parser.test.ts · 1x failure', detail: 'fp_77e1c209 · Needs re-run' },
+  { time: '23:24:48', kind: 'STRESS', status: 'PASS', tone: 'lime', msg: 'docker matrix · 9/10 shards green', detail: 'node:24-alpine · flakeprint stress' },
+];
+
 interface ProjectRightRailProps {
   activeProject: ProjectSummary;
   activeDayIdx: number;
@@ -117,6 +127,38 @@ export function ProjectRightRail({
           <div className="stat-big-value tabular">{ATTEMPT_DAYS[activeDayIdx].pct}%</div>
           <div className="stat-detail-note">
             Run {ATTEMPT_DAYS[activeDayIdx].num} · {ATTEMPT_DAYS[activeDayIdx].pct}% pass / {100 - ATTEMPT_DAYS[activeDayIdx].pct}% fail
+          </div>
+        </div>
+      </div>
+
+      <div className="live-logs-card" tabIndex={0}>
+        <div className="live-logs-head">
+          <span style={{ fontSize: '14px', fontWeight: 700 }}>Live Stress &amp; Check Logs</span>
+          <span className="live-logs-badge">● LIVE</span>
+        </div>
+        <div className="live-logs-list">
+          {LIVE_LOGS.map((log, i) => (
+            <div key={`${log.time}-${i}`} className="live-log-row">
+              <div className="live-log-top">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+                  <span className={`live-log-tag ${log.tone}`}>{log.kind}</span>
+                  <code style={{ fontSize: '11px', color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {log.msg}
+                  </code>
+                </span>
+                <span className="tabular" style={{ fontSize: '10px', color: 'rgba(255,255,255,0.55)', flexShrink: 0 }}>
+                  {log.time}
+                </span>
+              </div>
+              <div className="live-log-detail">
+                <code>{activeProject.name}</code> · {log.detail}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="stat-expand">
+          <div className="stat-detail-note" style={{ color: 'rgba(255,255,255,0.78)' }}>
+            Scroll to inspect 7 stress &amp; check events on <code>{activeProject.branch}</code>
           </div>
         </div>
       </div>

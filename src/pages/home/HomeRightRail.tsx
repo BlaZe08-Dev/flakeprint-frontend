@@ -55,45 +55,120 @@ export function HomeRightRail() {
         </div>
       </div>
 
-      <div className="feed-card">
-        <div className="feed-title">Recent Failures</div>
-        <div className="feed-row">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            <span className="rose-badge">Flaky</span>
-            <span className="feed-name">checkout.test.ts · flakeprint</span>
-          </div>
-          <span className="feed-time">5m ago</span>
+      <div className="feed-card" tabIndex={0}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div className="feed-title">Recent Failures</div>
+          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink-muted)' }}>5 events</span>
         </div>
-        <div className="feed-row">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            <span className="rose-badge">Broken</span>
-            <span className="feed-name">auth.test.ts · flakeprint-demo</span>
+        <div className="feed-scroll-body">
+          <div className="feed-row">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <span className="rose-badge">Flaky</span>
+                <span className="feed-name">checkout.test.ts · flakeprint</span>
+              </div>
+              <div className="feed-extra">
+                <code>fp_9a4c2e1b</code> · FAIL #1 → PASS #2 on commit <code>a84f91c</code>
+              </div>
+            </div>
+            <span className="feed-time">5m ago</span>
           </div>
-          <span className="feed-time">18m ago</span>
-        </div>
-        <div className="feed-row">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            <span className="rose-badge">New</span>
-            <span className="feed-name">rateLimit.spec · api-gateway</span>
+          <div className="feed-row">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <span className="rose-badge">Broken</span>
+                <span className="feed-name">auth.test.ts · flakeprint-demo</span>
+              </div>
+              <div className="feed-extra">
+                <code>fp_51f0a88d</code> · 3 consecutive failures (<code>broken-min-runs: 2</code>)
+              </div>
+            </div>
+            <span className="feed-time">18m ago</span>
           </div>
-          <span className="feed-time">1h ago</span>
+          <div className="feed-row">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <span className="rose-badge">New</span>
+                <span className="feed-name">rateLimit.spec · api-gateway</span>
+              </div>
+              <div className="feed-extra">
+                <code>fp_77e1c209</code> · Single failure · Needs re-run
+              </div>
+            </div>
+            <span className="feed-time">1h ago</span>
+          </div>
+          <div className="feed-row">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <span className="rose-badge">Flaky</span>
+                <span className="feed-name">SessionStoreTest · cli-stress-suite</span>
+              </div>
+              <div className="feed-extra">
+                <code>fp_3d81b04a</code> · Surefire intra-run retry detected
+              </div>
+            </div>
+            <span className="feed-time">2h ago</span>
+          </div>
+          <div className="feed-row">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <span className="rose-badge">Recover</span>
+                <span className="feed-name">shard.test.ts · flakeprint</span>
+              </div>
+              <div className="feed-extra">
+                <code>2/5</code> consecutive passes toward healthy
+              </div>
+            </div>
+            <span className="feed-time">3h ago</span>
+          </div>
         </div>
       </div>
 
-      <div className="feed-card">
-        <div className="feed-title">Active Contributors</div>
-        <div className="contrib-row">
-          <div className="contrib-avatar">RS</div>
-          <div>
-            <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@raunaksahahere</div>
-            <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Maintainer · 4 projects</div>
-          </div>
+      <div className="feed-card" tabIndex={0}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div className="feed-title">Active Contributors</div>
+          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink-muted)' }}>4 active</span>
         </div>
-        <div className="contrib-row">
-          <div className="contrib-avatar">FP</div>
-          <div>
-            <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@flakeprint-bot</div>
-            <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Shard writer · flakeprint-data</div>
+        <div className="feed-scroll-body">
+          <div className="contrib-row">
+            <div className="contrib-avatar">RS</div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@raunaksahahere</div>
+              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Maintainer · 4 projects</div>
+              <div className="feed-extra">
+                Last push: <code>a84f91c</code> · 14 shards verified
+              </div>
+            </div>
+          </div>
+          <div className="contrib-row">
+            <div className="contrib-avatar">FP</div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@flakeprint-bot</div>
+              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Shard writer · flakeprint-data</div>
+              <div className="feed-extra">
+                Appended 37 gzip NDJSON shards · 0 conflicts
+              </div>
+            </div>
+          </div>
+          <div className="contrib-row">
+            <div className="contrib-avatar">AB</div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@abhirup-glich</div>
+              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Core UI · flakeprint-frontend</div>
+              <div className="feed-extra">
+                Updated pipeline scrollytelling &amp; overview UI
+              </div>
+            </div>
+          </div>
+          <div className="contrib-row">
+            <div className="contrib-avatar">CI</div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 600 }}>@github-actions</div>
+              <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>Runner · ubuntu-latest | node-24</div>
+              <div className="feed-extra">
+                223/223 checks · Docker stress matrix active
+              </div>
+            </div>
           </div>
         </div>
       </div>

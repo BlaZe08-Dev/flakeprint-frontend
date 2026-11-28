@@ -1999,14 +1999,153 @@ pre {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  position: relative;
+  cursor: pointer;
   transform-origin: center center;
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 
-.feed-card:hover {
+.feed-card:hover,
+.feed-card:focus-within {
   transform: scale(1.035) translateY(-2px);
   z-index: 10;
-  box-shadow: 0 14px 28px rgba(22, 26, 29, 0.14);
+  box-shadow: 0 14px 28px rgba(22, 26, 29, 0.16);
+}
+
+.feed-scroll-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 124px;
+  overflow-y: hidden;
+  transition: max-height 240ms ease;
+}
+
+.feed-card:hover .feed-scroll-body,
+.feed-card:focus-within .feed-scroll-body {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.feed-extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--ink-muted);
+  transition: max-height 200ms ease, opacity 180ms ease, margin-top 180ms ease;
+}
+
+.feed-card:hover .feed-extra,
+.feed-card:focus-within .feed-extra {
+  max-height: 44px;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+/* Live Stress & Check Logs Card (Project Right Rail) */
+.live-logs-card {
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+  background: #141414;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.live-logs-card:hover,
+.live-logs-card:focus-within {
+  transform: scale(1.035) translateY(-2px);
+  z-index: 10;
+  box-shadow: 0 14px 28px rgba(22, 26, 29, 0.24);
+  outline: none;
+}
+
+.live-logs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.live-logs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(204, 255, 0, 0.16);
+  color: var(--lime);
+}
+
+.live-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 112px;
+  overflow-y: hidden;
+  transition: max-height 240ms ease;
+}
+
+.live-logs-card:hover .live-logs-list,
+.live-logs-card:focus-within .live-logs-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.live-log-row {
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.live-log-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.live-log-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.live-log-tag.lime {
+  background: var(--lime);
+  color: #141414;
+}
+
+.live-log-tag.rose {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.live-log-detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.68);
+  transition: max-height 200ms ease, opacity 180ms ease, margin-top 180ms ease;
+}
+
+.live-logs-card:hover .live-log-detail,
+.live-logs-card:focus-within .live-log-detail {
+  max-height: 36px;
+  opacity: 1;
+  margin-top: 4px;
 }
 
 .feed-title {
