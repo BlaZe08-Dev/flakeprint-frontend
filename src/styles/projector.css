@@ -2075,3 +2075,82 @@ pre {
     padding: 14px 20px;
   }
 }
+
+/* Full-Screen Soft Light Gray Page Transition Loader */
+.page-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f4f3ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.tri-spinner {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.tri-ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.tri-ring.black {
+  inset: 0;
+  border-width: 4.5px;
+  border-top-color: #141414;
+  border-right-color: #141414;
+  animation: fpSpin 0.95s cubic-bezier(0.55, 0.2, 0.45, 0.8) infinite;
+}
+
+.tri-ring.lime {
+  inset: 11px;
+  border-width: 4.5px;
+  border-top-color: #ccff00;
+  border-left-color: #ccff00;
+  animation: fpSpinReverse 0.8s linear infinite;
+}
+
+.tri-ring.rose {
+  inset: 22px;
+  border-width: 4px;
+  border-bottom-color: #e11d48;
+  border-right-color: #e11d48;
+  animation: fpSpin 0.65s linear infinite;
+}
+
+.tri-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #141414;
+}
+
+.page-loader-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+@keyframes fpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fpSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import flakeprintLogo from './assets/flakeprint-logo.png';
 import { PipelineScrollytelling } from './components/PipelineScrollytelling';
 import { ACTION_INPUTS, PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
@@ -15,6 +15,8 @@ const ATTEMPT_DAYS = [
 
 export function App() {
   const [view, setView] = useState<MainView>('home');
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const transitionTimerRef = useRef<number | null>(null);
   const [openedProjectId, setOpenedProjectId] = useState<string | null>(null);
   const [projMenuOpen, setProjMenuOpen] = useState(false);
   const [projFilterOpen, setProjFilterOpen] = useState(false);
@@ -84,19 +86,64 @@ export function App() {
     }
   }
 
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+    };
+  }, []);
+
+  function navigateTo(nextView: MainView, nextProjectId?: string | null) {
+    if (
+      nextView === view &&
+      (nextProjectId === undefined || nextProjectId === openedProjectId)
+    ) {
+      return;
+    }
+
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+    }
+
+    setIsTransitioning(true);
+    if (nextProjectId !== undefined) {
+      setOpenedProjectId(nextProjectId);
+    }
+    setView(nextView);
+    window.scrollTo({ top: 0 });
+
+    transitionTimerRef.current = window.setTimeout(() => {
+      setIsTransitioning(false);
+      transitionTimerRef.current = null;
+    }, 2000);
+  }
+
   function openProjectOverview(projectId: string) {
-    setOpenedProjectId(projectId);
-    setView('project');
+    navigateTo('project', projectId);
   }
 
   function goBackToHome() {
-    setOpenedProjectId(null);
-    setView('home');
+    navigateTo('home', null);
   }
+
+  const loaderOverlay = isTransitioning ? (
+    <div className="page-loader-overlay" role="status" aria-live="polite" aria-label="Loading page">
+      <div className="tri-spinner" aria-hidden="true">
+        <span className="tri-ring black" />
+        <span className="tri-ring lime" />
+        <span className="tri-ring rose" />
+        <span className="tri-core" />
+      </div>
+      <span className="page-loader-label">Flakeprint</span>
+    </div>
+  ) : null;
 
   if (view === 'landing') {
     return (
-      <div className="landing-shell">
+      <>
+        {loaderOverlay}
+        <div className="landing-shell">
         <header className="landing-nav">
           <div className="brand-row" style={{ marginBottom: 0, padding: 0 }}>
             <img
@@ -108,10 +155,10 @@ export function App() {
           </div>
 
           <div className="landing-nav-links">
-            <button type="button" className="tab-pill" onClick={() => setView('home')}>
+            <button type="button" className="tab-pill" onClick={() => navigateTo('home')}>
               Projects Home
             </button>
-            <button type="button" className="tab-pill active" onClick={() => setView('home')}>
+            <button type="button" className="tab-pill active" onClick={() => navigateTo('home')}>
               Open Dashboard
             </button>
           </div>
@@ -137,7 +184,7 @@ export function App() {
                   type="button"
                   className="tab-pill"
                   style={{ background: 'var(--lime)', color: 'var(--ink)', padding: '12px 22px', fontWeight: 700 }}
-                  onClick={() => setView('home')}
+                  onClick={() => navigateTo('home')}
                 >
                   Explore Tested Projects →
                 </button>
@@ -145,7 +192,7 @@ export function App() {
                   type="button"
                   className="tab-pill"
                   style={{ border: '1.5px solid rgba(255,255,255,0.24)', color: '#ffffff', padding: '12px 20px' }}
-                  onClick={() => setView('inputs')}
+                  onClick={() => navigateTo('inputs')}
                 >
                   View Action Inputs
                 </button>
@@ -237,11 +284,14 @@ export function App() {
           </section>
         </div>
       </div>
+      </>
     );
   }
 
   return (
-    <div className="projector-shell">
+    <>
+      {loaderOverlay}
+      <div className="projector-shell">
       {/* Left Navigation Rail (Auto-shut / expand on hover) */}
       <aside className="left-rail">
         <div>
@@ -258,7 +308,7 @@ export function App() {
             <button
               type="button"
               className={`rail-btn${view === 'home' ? ' active' : ''}`}
-              onClick={() => setView('home')}
+              onClick={() => navigateTo('home')}
               title="Home"
             >
               <span className="rail-icon" aria-hidden="true">
@@ -273,7 +323,7 @@ export function App() {
                 <button
                   type="button"
                   className={`rail-btn${view === 'project' ? ' active' : ''}`}
-                  onClick={() => setView('project')}
+                  onClick={() => navigateTo('project')}
                   title="Project Overview"
                 >
                   <span className="rail-icon" aria-hidden="true">
@@ -289,7 +339,7 @@ export function App() {
                 <button
                   type="button"
                   className={`rail-btn${view === 'quickstart' ? ' active' : ''}`}
-                  onClick={() => setView('quickstart')}
+                  onClick={() => navigateTo('quickstart')}
                   title="Quickstart YAML"
                 >
                   <span className="rail-icon" aria-hidden="true">
@@ -304,7 +354,7 @@ export function App() {
             <button
               type="button"
               className="rail-btn"
-              onClick={() => setView('landing')}
+              onClick={() => navigateTo('landing')}
               title="Landing Page"
             >
               <span className="rail-icon" aria-hidden="true">
@@ -318,7 +368,7 @@ export function App() {
             <button
               type="button"
               className={`rail-btn${view === 'inputs' ? ' active' : ''}`}
-              onClick={() => setView('inputs')}
+              onClick={() => navigateTo('inputs')}
               title="Action Inputs"
             >
               <span className="rail-icon" aria-hidden="true">
@@ -437,7 +487,7 @@ export function App() {
           <button
             type="button"
             className="new-space-btn"
-            onClick={() => setView('quickstart')}
+            onClick={() => navigateTo('quickstart')}
             title="Add Workflow"
           >
             <span className="rail-icon" aria-hidden="true">
@@ -475,7 +525,7 @@ export function App() {
               type="button"
               className="new-space-btn"
               style={{ width: 'auto', padding: '9px 18px' }}
-              onClick={() => setView('quickstart')}
+              onClick={() => navigateTo('quickstart')}
             >
               + Add Workflow
             </button>
@@ -1077,6 +1127,7 @@ export function App() {
         )}
       </aside>
     </div>
+    </>
   );
 }
 
