@@ -3,8 +3,8 @@
   --bg-stone: #0d0d0d;
   --bg-stone-dark: #212121;
   --ink: #fafafa;
-  --ink-muted: #a0a0a0;
-  --ink-light: #858585;
+  --ink-muted: #fafafa;
+  --ink-light: #fafafa;
   --border: #303030;
   --lime: #ccff00;
   --crimson: #ff527d;
@@ -27,7 +27,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #fafafa;
+  background-color: var(--bg-stone);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -708,7 +708,7 @@ pre {
 }
 
 .metric-card.lime .card-kicker {
-  color: rgba(250, 250, 250, 0.72);
+  color: #fafafa;
 }
 
 .metric-card.pink .card-kicker {
@@ -1255,7 +1255,7 @@ pre {
 
 .stat-sub {
   font-size: 13px;
-  color: rgba(250, 250, 250, 0.72);
+  color: #fafafa;
 }
 
 .stat-delta {
@@ -1544,7 +1544,7 @@ pre {
 }
 
 .project-card:hover .project-card-suite {
-  color: rgba(250, 250, 250, 0.72);
+  color: #fafafa;
 }
 
 .project-card-head {
@@ -1567,7 +1567,7 @@ pre {
 }
 
 .project-card.lime .project-card-suite {
-  color: rgba(250, 250, 250, 0.72);
+  color: #fafafa;
 }
 
 .project-metrics {
