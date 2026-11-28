@@ -116,8 +116,18 @@ export function App() {
   }
 
   function goBackToHome() {
-    setOpenedProjectId(null);
-    setView('home');
+    triggerPageLoader(() => {
+      setOpenedProjectId(null);
+      setView('home');
+    });
+  }
+
+  function handleSetView(nextView: MainView) {
+    if (nextView !== view && (nextView === 'landing' || nextView === 'home')) {
+      triggerPageLoader(() => setView(nextView));
+      return;
+    }
+    setView(nextView);
   }
 
   if (view === 'landing') {
@@ -138,7 +148,7 @@ export function App() {
       <div className="projector-shell">
         <LeftRail
           view={view}
-          setView={setView}
+          setView={handleSetView}
           openedProjectId={openedProjectId}
           activeProject={activeProject}
           sidebarProjects={sidebarProjects}
