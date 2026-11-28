@@ -316,7 +316,7 @@ export function HomePage({
           <button
             key={proj.id}
             type="button"
-            className={`project-card ${proj.accent}`}
+            className="project-card"
             onClick={() => onOpenProject(proj.id)}
           >
             <div className="project-card-head">
