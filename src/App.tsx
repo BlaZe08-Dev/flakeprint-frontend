@@ -163,6 +163,7 @@ export function App() {
           projFilterOpen={projFilterOpen}
           setProjFilterOpen={setProjFilterOpen}
           onOpenProject={openProjectOverview}
+          onBackToHome={goBackToHome}
         />
 
         <main className="center-canvas">
