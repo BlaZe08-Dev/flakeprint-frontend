@@ -123,7 +123,12 @@ export function ImportProjectModal({
               Connected GitHub account: <code>@abhirup-glich</code>
             </div>
           </div>
-          <button type="button" className="tab-pill" onClick={onClose}>
+          <button
+            type="button"
+            className="tab-pill active"
+            style={{ background: '#141414', color: '#ffffff' }}
+            onClick={onClose}
+          >
             ✕ Close
           </button>
         </div>
