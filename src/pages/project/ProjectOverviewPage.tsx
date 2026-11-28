@@ -167,76 +167,63 @@ export function ProjectOverviewPage({
       </div>
 
       <div className="work-list">
-        {filteredFindings.map((spec) => {
-          const isOpen = expandedId === spec.id;
-          return (
-            <div
-              key={spec.id}
-              role="button"
-              tabIndex={0}
-              className={`work-row${isOpen ? ' open' : ''}`}
-              onClick={() => setExpandedId(isOpen ? null : spec.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  setExpandedId(isOpen ? null : spec.id);
-                }
-              }}
-            >
-              <div className="work-row-top">
-                <div>
-                  <div className="work-path">
-                    {spec.label} · <code>{spec.sampleTest.settingsKey}</code>
-                  </div>
-                  <div className="work-title">{spec.sampleTest.name}</div>
+        {filteredFindings.map((spec) => (
+          <div
+            key={spec.id}
+            className="work-row commit-finding-card"
+          >
+            <div className="work-row-top">
+              <div>
+                <div className="work-path">
+                  {spec.label} · <code>{spec.sampleTest.settingsKey}</code>
                 </div>
-                <span className="work-meta tabular">
-                  {spec.sampleTest.evidence.length} runs
-                </span>
-                <span className="work-meta">
-                  <code>{spec.sampleTest.evidence[0]?.sha}</code>
-                </span>
+                <div className="work-title">{spec.sampleTest.name}</div>
               </div>
-
-              {isOpen && (
-                <div className="evidence-expand">
-                  <div style={{ fontSize: '12.5px', color: 'var(--ink-muted)' }}>
-                    {spec.sampleTest.explanation}
-                  </div>
-                  <table className="ev-table">
-                    <thead>
-                      <tr>
-                        <th>Outcome</th>
-                        <th>Run / Attempt</th>
-                        <th>Relation</th>
-                        <th>Commit</th>
-                        <th>Fingerprint</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {spec.sampleTest.evidence.map((ev, i) => (
-                        <tr key={`${ev.runId}-${ev.runAttempt}-${i}`}>
-                          <td>
-                            <strong>{ev.outcome}</strong>
-                          </td>
-                          <td className="tabular">
-                            run {ev.runId} #{ev.runAttempt}
-                          </td>
-                          <td>{ev.relation}</td>
-                          <td>
-                            <code>{ev.sha}</code>
-                          </td>
-                          <td>
-                            <code>{ev.fingerprint}</code>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              <span className="work-meta tabular">
+                {spec.sampleTest.evidence.length} runs
+              </span>
+              <span className="work-meta">
+                <code>{spec.sampleTest.evidence[0]?.sha}</code>
+              </span>
             </div>
-          );
-        })}
+
+            <div className="commit-finding-expand">
+              <div className="commit-finding-expl">
+                {spec.sampleTest.explanation}
+              </div>
+              <table className="ev-table">
+                <thead>
+                  <tr>
+                    <th>Outcome</th>
+                    <th>Run / Attempt</th>
+                    <th>Relation</th>
+                    <th>Commit</th>
+                    <th>Fingerprint</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {spec.sampleTest.evidence.map((ev, i) => (
+                    <tr key={`${ev.runId}-${ev.runAttempt}-${i}`}>
+                      <td>
+                        <strong>{ev.outcome}</strong>
+                      </td>
+                      <td className="tabular">
+                        run {ev.runId} #{ev.runAttempt}
+                      </td>
+                      <td>{ev.relation}</td>
+                      <td>
+                        <code>{ev.sha}</code>
+                      </td>
+                      <td>
+                        <code>{ev.fingerprint}</code>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
       </div>
     </>
   );
