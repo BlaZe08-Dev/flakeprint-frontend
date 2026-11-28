@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PageLoader } from './components/loader/PageLoader';
 import { LeftRail, type MainView } from './components/sidebar/LeftRail';
+import { AddWorkflowModal } from './components/workflow/AddWorkflowModal';
 import { PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
 import { HomePage } from './pages/home/HomePage';
 import { HomeRightRail } from './pages/home/HomeRightRail';
@@ -28,6 +29,7 @@ export function App() {
   const [copied, setCopied] = useState(false);
   const [projects, setProjects] = useState(PROJECTS);
   const [importOpen, setImportOpen] = useState(false);
+  const [workflowOpen, setWorkflowOpen] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(false);
   const loaderTimerRef = useRef<number | null>(null);
 
@@ -199,7 +201,7 @@ export function App() {
                 type="button"
                 className="new-space-btn action-pill-btn"
                 style={{ width: 'auto', padding: '9px 18px' }}
-                onClick={() => setView('quickstart')}
+                onClick={() => setWorkflowOpen(true)}
               >
                 <span>+ Add Workflow</span>
                 <span className="action-extra-words">· Quickstart YAML</span>
@@ -279,6 +281,32 @@ export function App() {
           )}
         </aside>
       </div>
+
+      {openedProjectId !== null && (
+        <AddWorkflowModal
+          open={workflowOpen}
+          activeProject={activeProject}
+          resultsGlob={resultsGlob}
+          setResultsGlob={setResultsGlob}
+          mode={mode}
+          setMode={setMode}
+          dataBranch={dataBranch}
+          setDataBranch={setDataBranch}
+          yamlSnippet={yamlSnippet}
+          copied={copied}
+          onCopy={copyYaml}
+          onClose={() => setWorkflowOpen(false)}
+          onSaveWorkflow={(suite, branch) => {
+            setProjects((prev) =>
+              prev.map((p) =>
+                p.id === activeProject.id
+                  ? { ...p, suite, branch, shards: p.shards + 1 }
+                  : p,
+              ),
+            );
+          }}
+        />
+      )}
     </>
   );
 }
