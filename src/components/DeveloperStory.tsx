@@ -192,7 +192,7 @@ export function DeveloperStory({ onSkip }: { onSkip: () => void }) {
             <linearGradient id="hillRoadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#161A1D" />
               <stop offset="55%" stopColor="#CCFF00" />
-              <stop offset="100%" stopColor="#D6335C" />
+              <stop offset="100%" stopColor="#F50046" />
             </linearGradient>
           </defs>
           {/* Outer hillside road shoulder */}
