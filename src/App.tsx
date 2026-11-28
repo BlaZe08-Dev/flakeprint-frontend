@@ -185,22 +185,24 @@ export function App() {
             {view === 'home' && (
               <button
                 type="button"
-                className="new-space-btn"
+                className="new-space-btn action-pill-btn"
                 style={{ width: 'auto', padding: '9px 18px' }}
                 onClick={() => setImportOpen((o) => !o)}
               >
-                + Import Projects
+                <span>+ Import Projects</span>
+                <span className="action-extra-words">· from GitHub</span>
               </button>
             )}
 
             {openedProjectId !== null && (
               <button
                 type="button"
-                className="new-space-btn"
+                className="new-space-btn action-pill-btn"
                 style={{ width: 'auto', padding: '9px 18px' }}
                 onClick={() => setView('quickstart')}
               >
-                + Add Workflow
+                <span>+ Add Workflow</span>
+                <span className="action-extra-words">· Quickstart YAML</span>
               </button>
             )}
           </div>
