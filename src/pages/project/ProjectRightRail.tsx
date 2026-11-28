@@ -114,22 +114,22 @@ export function ProjectRightRail({
             {ATTEMPT_DAYS.map((d, idx) => (
               <div key={d.num} className="bar-col">
                 <span className="bar-pct tabular">{d.pct}%</span>
-                <div
-                  className={`bar-seg${d.c1 === 'striped' ? ' bar-striped' : ''}`}
-                  style={{
-                    height: `${d.h1}px`,
-                    background: d.c1 === 'striped' ? undefined : d.c1,
-                    opacity: activeDayIdx === idx ? 1 : 0.72,
-                  }}
-                />
-                <div
-                  className="bar-seg"
-                  style={{
-                    height: `${d.h2}px`,
-                    background: d.c2,
-                    opacity: activeDayIdx === idx ? 1 : 0.72,
-                  }}
-                />
+                        <div
+                          className={`bar-seg${d.c1 === 'striped' ? ' bar-striped' : ''}`}
+                          style={{
+                            height: `${Math.round(d.h1 * 0.68)}px`,
+                            background: d.c1 === 'striped' ? undefined : d.c1,
+                            opacity: activeDayIdx === idx ? 1 : 0.72,
+                          }}
+                        />
+                        <div
+                          className="bar-seg"
+                          style={{
+                            height: `${Math.round(d.h2 * 0.68)}px`,
+                            background: d.c2,
+                            opacity: activeDayIdx === idx ? 1 : 0.72,
+                          }}
+                        />
               </div>
             ))}
           </div>
