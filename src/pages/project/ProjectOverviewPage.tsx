@@ -65,7 +65,7 @@ export function ProjectOverviewPage({
           className={`metric-card flake-dark-card${expandedId === 'confirmed-flaky' ? ' selected' : ''}`}
           onClick={() => setExpandedId('confirmed-flaky')}
         >
-          <div className="card-kicker">Confirmed flaky · Sample run</div>
+          <div className="card-kicker" style={{ color: '#FF527D' }}>Confirmed flaky · Sample run</div>
           <div className="card-main-row">
             <div className="card-name">checkout.test.ts</div>
             <div className="card-big-num tabular">50%</div>
@@ -118,7 +118,7 @@ export function ProjectOverviewPage({
           className={`metric-card tracked-crimson-card${expandedId === 'broken' ? ' selected' : ''}`}
           onClick={() => setExpandedId('broken')}
         >
-          <div className="card-kicker">Broken</div>
+          <div className="card-kicker" style={{ color: '#FF527D' }}>Broken</div>
           <div className="card-main-row">
             <div className="card-name">auth.test.ts</div>
             <div className="card-big-num tabular">3×</div>
@@ -131,7 +131,7 @@ export function ProjectOverviewPage({
           className={`metric-card tracked-crimson-card${expandedId === 'recovering' ? ' selected' : ''}`}
           onClick={() => setExpandedId('recovering')}
         >
-          <div className="card-kicker">Recovering</div>
+          <div className="card-kicker" style={{ color: 'var(--lime)' }}>Recovering</div>
           <div className="card-main-row">
             <div className="card-name">shard.test.ts</div>
             <div className="card-big-num tabular">2/5</div>
