@@ -3,11 +3,11 @@
   --bg-stone: #0d0d0d;
   --bg-stone-dark: #212121;
   --ink: #fafafa;
-  --ink-muted: #fafafa;
-  --ink-light: #fafafa;
+  --ink-muted: #a0a0a0;
+  --ink-light: #a0a0a0;
   --border: #303030;
   --lime: #ccff00;
-  --crimson: #ff527d;
+  --crimson: #f50046;
   --crimson-soft: rgba(245, 0, 70, 0.08);
   --orange: #f5c451;
   --radius-xl: 22px;
@@ -287,8 +287,8 @@ pre {
 }
 
 .rail-btn.active {
-  background: #212121;
-  color: #fafafa;
+  background: rgba(204, 255, 0, 0.08);
+  color: var(--lime);
   font-weight: 600;
 }
 
@@ -343,8 +343,8 @@ pre {
   padding: 0 12px;
   border-radius: var(--radius-pill);
   border: none;
-  background: #212121;
-  color: #fafafa;
+  background: var(--lime);
+  color: #0d0d0d;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -684,7 +684,7 @@ pre {
 }
 
 .metric-card.lime {
-  background: var(--lime);
+  background: var(--bg-white);
 }
 
 .metric-card.pink {
@@ -708,15 +708,15 @@ pre {
 }
 
 .metric-card.lime .card-kicker {
-  color: #fafafa;
+  color: #f5c451;
 }
 
 .metric-card.pink .card-kicker {
-  color: var(--crimson);
+  color: #ff527d;
 }
 
 .metric-card.pink .card-big-num {
-  color: var(--crimson);
+  color: #ff527d;
 }
 
 .card-main-row {
@@ -752,12 +752,13 @@ pre {
 }
 
 .metric-card.lime .card-foot-pill {
-  background: rgba(22, 26, 29, 0.1);
+  background: rgba(245, 196, 81, 0.08);
+  color: #f5c451;
 }
 
 .metric-card.pink .card-foot-pill {
   background: var(--crimson-soft);
-  color: var(--crimson);
+  color: #ff527d;
 }
 
 /* Same-Commit Flakes Cards: Black & Acid Lime with Crimson Rose Border -> Left-to-Right Lime Hover */
@@ -1226,6 +1227,7 @@ pre {
 
 .stat-card.lime {
   background: var(--lime);
+  color: #0d0d0d;
 }
 
 .stat-card.pink {
@@ -1342,6 +1344,7 @@ pre {
 
 .day-btn.active {
   background: var(--lime);
+  color: #0d0d0d;
 }
 
 .day-k {
@@ -1391,8 +1394,8 @@ pre {
     -45deg,
     var(--lime),
     var(--lime) 4px,
-    #dfffa8 4px,
-    #dfffa8 8px
+    #a8d400 4px,
+    #a8d400 8px
   );
 }
 
@@ -1567,7 +1570,7 @@ pre {
 }
 
 .project-card.lime .project-card-suite {
-  color: #fafafa;
+  color: #0d0d0d;
 }
 
 .project-metrics {
@@ -1878,6 +1881,7 @@ pre {
 .path-logo-btn.lit {
   transform: scale(1.1);
   background: var(--lime);
+  color: #0d0d0d;
   border-color: #505050;
   box-shadow: 0 14px 28px rgba(22, 26, 29, 0.16);
 }
@@ -1995,7 +1999,7 @@ pre {
 }
 
 .anim-secret {
-  color: var(--crimson);
+  color: #ff527d;
   text-decoration: line-through;
 }
 
@@ -2218,7 +2222,7 @@ pre {
 .story-step-tag {
   font-size: 11px;
   font-weight: 700;
-  color: var(--crimson);
+  color: #ff527d;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -2796,7 +2800,7 @@ pre {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--crimson);
+  color: #ff527d;
 }
 
 .landing-card-title {
@@ -2820,6 +2824,31 @@ pre {
   .landing-nav {
     padding: 14px 20px;
   }
+}
+
+.block-title,
+.story-title,
+.global-header,
+.landing-card-title {
+  color: var(--lime);
+}
+
+.metric-card.lime .card-big-num {
+  color: #f5c451;
+}
+
+.field-input,
+.field-select {
+  color: var(--ink);
+}
+
+.field-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.stat-card.lime .stat-sub,
+.day-btn.active .day-k {
+  color: #0d0d0d;
 }
 
 /* 1-Second Fingerprint-Inspired Tri-Color Page Transition Loader */
