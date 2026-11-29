@@ -71,7 +71,7 @@ export function LandingPage({ onGoHome, onGoInputs }: LandingPageProps) {
               <button
                 type="button"
                 className="tab-pill"
-                style={{ background: 'var(--lime)', color: 'var(--ink)', padding: '12px 22px', fontWeight: 700 }}
+                style={{ background: 'var(--lime)', color: '#0D0D0D', padding: '12px 22px', fontWeight: 700 }}
                 onClick={openSignIn}
               >
                 Explore Tested Projects →
