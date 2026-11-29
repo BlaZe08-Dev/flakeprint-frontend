@@ -190,7 +190,7 @@ export function DeveloperStory({ onSkip }: { onSkip: () => void }) {
         >
           <defs>
             <linearGradient id="hillRoadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#161A1D" />
+              <stop offset="0%" stopColor="#0D0D0D" />
               <stop offset="55%" stopColor="#CCFF00" />
               <stop offset="100%" stopColor="#F50046" />
             </linearGradient>
@@ -199,7 +199,7 @@ export function DeveloperStory({ onSkip }: { onSkip: () => void }) {
           <path
             d={ROAD_PATH}
             fill="none"
-            stroke="#E4E3DD"
+            stroke="#303030"
             strokeWidth="28"
             strokeLinecap="round"
           />
