@@ -3,11 +3,11 @@ import { createPortal } from 'react-dom';
 import type { ProjectSummary } from '../../data/flakeprintData';
 
 const ATTEMPT_DAYS = [
-  { label: 'Run', num: '#1', tip: 'checkout.test.ts failed (fp_9a4c2e1b)', h1: 54, h2: 32, c1: '#161a1d', c2: '#F50046', pct: 63 },
-  { label: 'Run', num: '#2', tip: 'checkout.test.ts passed on retry -> Flaky', h1: 38, h2: 68, c1: '#F50046', c2: '#161a1d', pct: 64 },
-  { label: 'Run', num: '#3', tip: 'FAIL -> PASS · checkout.test.ts', h1: 72, h2: 36, c1: 'striped', c2: '#161a1d', pct: 67 },
+  { label: 'Run', num: '#1', tip: 'checkout.test.ts failed (fp_9a4c2e1b)', h1: 54, h2: 32, c1: '#A0A0A0', c2: '#F50046', pct: 63 },
+  { label: 'Run', num: '#2', tip: 'checkout.test.ts passed on retry -> Flaky', h1: 38, h2: 68, c1: '#F50046', c2: '#A0A0A0', pct: 64 },
+  { label: 'Run', num: '#3', tip: 'FAIL -> PASS · checkout.test.ts', h1: 72, h2: 36, c1: 'striped', c2: '#A0A0A0', pct: 67 },
   { label: 'Run', num: '#4', tip: 'SessionStoreTest intra-run retry', h1: 48, h2: 44, c1: '#ccff00', c2: '#F50046', pct: 52 },
-  { label: 'Run', num: '#5', tip: 'auth.test.ts 3rd consecutive failure', h1: 60, h2: 28, c1: '#F50046', c2: '#161a1d', pct: 32 },
+  { label: 'Run', num: '#5', tip: 'auth.test.ts 3rd consecutive failure', h1: 60, h2: 28, c1: '#F50046', c2: '#A0A0A0', pct: 32 },
 ];
 
 const LIVE_LOGS = [
@@ -50,7 +50,7 @@ export function ProjectRightRail({
             <svg width="46" height="30" viewBox="0 0 46 30" fill="none" aria-hidden="true">
               <path
                 d="M2 22L9 8L17 20L25 10L33 24L43 6"
-                stroke="#161a1d"
+                stroke="#0D0D0D"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
