@@ -169,8 +169,8 @@ export function App() {
           <div className="top-utility">
             <div className="search-pill">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="5" stroke="#72757e" strokeWidth="1.5" />
-                <path d="M11 11L14 14" stroke="#72757e" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx="7" cy="7" r="5" stroke="#A0A0A0" strokeWidth="1.5" />
+                <path d="M11 11L14 14" stroke="#A0A0A0" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
               <input
                 value={search}
