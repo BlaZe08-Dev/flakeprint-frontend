@@ -1,406 +1,424 @@
-import { useEffect, useRef, useState } from 'react';
-import { PageLoader } from './components/loader/PageLoader';
-import { MobileAppShell } from './components/mobile/MobileAppShell';
-import { LeftRail, type MainView } from './components/sidebar/LeftRail';
-import { AddWorkflowModal } from './components/workflow/AddWorkflowModal';
-import { PROJECTS, STATE_SPECS, type FlakeState } from './data/flakeprintData';
-import { HomePage } from './pages/home/HomePage';
-import { HomeRightRail } from './pages/home/HomeRightRail';
-import { ActionInputsPage } from './pages/inputs/ActionInputsPage';
-import { LandingPage } from './pages/landing/LandingPage';
-import { ProjectOverviewPage } from './pages/project/ProjectOverviewPage';
-import { ProjectRightRail } from './pages/project/ProjectRightRail';
-import { QuickstartYamlPage } from './pages/quickstart/QuickstartYamlPage';
+﻿import DeveloperDecor from "./components/DeveloperDecor";
+import "./landing-fix.css";
+import DissolveLogo from "./components/DissolveLogo";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight, ArrowRight, GitFork, Fingerprint,
+  Activity, Terminal, GitBranch, ShieldCheck,
+  Play, ScanLine, CheckCircle2, XCircle, Menu, X
+} from "lucide-react";
+import "./App.css";
 
-export function App() {
-  const [view, setView] = useState<MainView>('home');
-  const [openedProjectId, setOpenedProjectId] = useState<string | null>(null);
-  const [projMenuOpen, setProjMenuOpen] = useState(false);
-  const [projFilterOpen, setProjFilterOpen] = useState(false);
-  const [projFilter, setProjFilter] = useState<'all' | 'flaky' | 'broken' | 'healthy'>('all');
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<'all' | FlakeState>('all');
-  const [expandedId, setExpandedId] = useState<FlakeState | null>('confirmed-flaky');
-  const [activeDayIdx, setActiveDayIdx] = useState(2);
-
-  // Quickstart YAML state
-  const [resultsGlob, setResultsGlob] = useState('**/junit*.xml');
-  const [mode, setMode] = useState<'both' | 'record' | 'analyze'>('both');
-  const [dataBranch, setDataBranch] = useState('flakeprint-data');
-  const [copied, setCopied] = useState(false);
-  const [projects, setProjects] = useState(PROJECTS);
-  const [importOpen, setImportOpen] = useState(false);
-  const [workflowOpen, setWorkflowOpen] = useState(false);
-  const [isPageLoading, setIsPageLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 820px)').matches : false,
-  );
-  const loaderTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 820px)');
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    setIsMobile(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => {
-      mq.removeEventListener('change', onChange);
-      if (loaderTimerRef.current !== null) {
-        window.clearTimeout(loaderTimerRef.current);
-      }
-    };
-  }, []);
-
-  function triggerPageLoader(navigate: () => void) {
-    if (loaderTimerRef.current !== null) {
-      window.clearTimeout(loaderTimerRef.current);
-    }
-    setIsPageLoading(true);
-    navigate();
-    loaderTimerRef.current = window.setTimeout(() => {
-      setIsPageLoading(false);
-      loaderTimerRef.current = null;
-    }, 1000);
+const features = [
+  {
+    icon: Fingerprint,
+    title: "Fingerprint failures",
+    desc: "Identify recurring failure signatures across test executions."
+  },
+  {
+    icon: Activity,
+    title: "Detect instability",
+    desc: "Separate flaky behaviour from genuine software failures."
+  },
+  {
+    icon: GitBranch,
+    title: "Trace every execution",
+    desc: "Investigate failures across commits, environments and workflows."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Restore confidence",
+    desc: "Make your CI pipeline predictable and reliable again."
   }
+];
 
-  const activeProject = projects.find((p) => p.id === openedProjectId) ?? projects[0];
-
-  const sidebarProjects = projects.filter((p) => {
-    if (projFilter === 'flaky') return p.confirmedFlaky + p.suspectedFlaky > 0;
-    if (projFilter === 'broken') return p.broken > 0;
-    if (projFilter === 'healthy') return p.healthyRate >= 90;
-    return true;
-  });
-
-  const filteredProjects = projects.filter((p) => {
-    const q = search.trim().toLowerCase();
-    return !q || p.name.toLowerCase().includes(q) || p.suite.toLowerCase().includes(q);
-  });
-
-  const filteredFindings = STATE_SPECS.filter((s) => {
-    const matchesFilter = filter === 'all' || s.id === filter;
-    const q = search.trim().toLowerCase();
-    const matchesSearch =
-      !q ||
-      s.sampleTest.name.toLowerCase().includes(q) ||
-      s.sampleTest.settingsKey.toLowerCase().includes(q) ||
-      s.label.toLowerCase().includes(q);
-    return matchesFilter && matchesSearch;
-  });
-
-  const yamlSnippet = [
-    'permissions:',
-    '  contents: write   # push history to flakeprint-data',
-    '  actions: read     # optional: exact job links',
-    '',
-    'steps:',
-    '  - uses: actions/checkout@v7',
-    '  - id: tests',
-    '    run: npm test',
-    '  - uses: flakeprint/action@v0',
-    '    if: ${{ !cancelled() }}',
-    '    with:',
-    `      results: "${resultsGlob || '**/junit*.xml'}"`,
-    '      test-outcome: ${{ steps.tests.outcome }}',
-    ...(mode !== 'both' ? [`      mode: ${mode}`] : []),
-    ...(dataBranch && dataBranch !== 'flakeprint-data' ? [`      data-branch: ${dataBranch}`] : []),
-    '      matrix: ${{ toJSON(matrix) }}',
-  ].join('\n');
-
-  async function copyYaml() {
-    try {
-      await navigator.clipboard.writeText(yamlSnippet);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  }
-
-  function openProjectOverview(projectId: string) {
-    if (view !== 'project' || openedProjectId !== projectId) {
-      triggerPageLoader(() => {
-        setOpenedProjectId(projectId);
-        setView('project');
-      });
-      return;
-    }
-    setOpenedProjectId(projectId);
-    setView('project');
-  }
-
-  function goBackToHome() {
-    triggerPageLoader(() => {
-      setOpenedProjectId(null);
-      setView('home');
-    });
-  }
-
-  function handleSetView(nextView: MainView) {
-    if (nextView !== view && (nextView === 'landing' || nextView === 'home')) {
-      triggerPageLoader(() => setView(nextView));
-      return;
-    }
-    setView(nextView);
-  }
-
-  if (view === 'landing') {
-    return (
-      <>
-        <PageLoader visible={isPageLoading} />
-        <LandingPage
-          onGoHome={() => triggerPageLoader(() => setView('home'))}
-          onGoInputs={() => setView('inputs')}
-        />
-      </>
-    );
-  }
-
-  if (isMobile) {
-    return (
-      <>
-        <PageLoader visible={isPageLoading} />
-        <MobileAppShell
-          view={view}
-          setView={handleSetView}
-          openedProjectId={openedProjectId}
-          activeProject={activeProject}
-          projects={projects}
-          filteredProjects={filteredProjects}
-          search={search}
-          setSearch={setSearch}
-          projFilter={projFilter}
-          setProjFilter={setProjFilter}
-          filter={filter}
-          setFilter={setFilter}
-          filteredFindings={filteredFindings}
-          importOpen={importOpen}
-          setImportOpen={setImportOpen}
-          onImportProject={(name, suite, branch) => {
-            const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `proj-${Date.now()}`;
-            setProjects((prev) => [
-              {
-                id,
-                name,
-                suite: suite || 'ci.yml · default',
-                branch: branch || 'flakeprint-data',
-                healthyRate: 100,
-                confirmedFlaky: 0,
-                suspectedFlaky: 0,
-                broken: 0,
-                shards: 1,
-                lastRun: 'Just imported',
-                accent: 'white',
-              },
-              ...prev,
-            ]);
-            setImportOpen(false);
-          }}
-          onOpenWorkflow={() => setWorkflowOpen(true)}
-          onOpenProject={openProjectOverview}
-          onBackToHome={goBackToHome}
-          yamlSnippet={yamlSnippet}
-          resultsGlob={resultsGlob}
-          setResultsGlob={setResultsGlob}
-          mode={mode}
-          setMode={setMode}
-          dataBranch={dataBranch}
-          setDataBranch={setDataBranch}
-          copied={copied}
-          onCopyYaml={copyYaml}
-        />
-        {openedProjectId !== null && (
-          <AddWorkflowModal
-            open={workflowOpen}
-            activeProject={activeProject}
-            resultsGlob={resultsGlob}
-            setResultsGlob={setResultsGlob}
-            mode={mode}
-            setMode={setMode}
-            dataBranch={dataBranch}
-            setDataBranch={setDataBranch}
-            yamlSnippet={yamlSnippet}
-            copied={copied}
-            onCopy={copyYaml}
-            onClose={() => setWorkflowOpen(false)}
-            onSaveWorkflow={(suite, branch) => {
-              setProjects((prev) =>
-                prev.map((p) =>
-                  p.id === activeProject.id
-                    ? { ...p, suite, branch, shards: p.shards + 1 }
-                    : p,
-                ),
-              );
-            }}
-          />
-        )}
-      </>
-    );
-  }
+export default function App() {
+  const [run, setRun] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const outcomes = ["PASS", "FAIL", "PASS"];
+  const status = outcomes[run % 3];
 
   return (
-    <>
-      <PageLoader visible={isPageLoading} />
-      <div className="projector-shell">
-        <LeftRail
-          view={view}
-          setView={handleSetView}
-          openedProjectId={openedProjectId}
-          activeProject={activeProject}
-          sidebarProjects={sidebarProjects}
-          projFilter={projFilter}
-          setProjFilter={setProjFilter}
-          projMenuOpen={projMenuOpen}
-          setProjMenuOpen={setProjMenuOpen}
-          projFilterOpen={projFilterOpen}
-          setProjFilterOpen={setProjFilterOpen}
-          onOpenProject={openProjectOverview}
-          onBackToHome={goBackToHome}
-        />
+    <div className="site">
+      <nav className="navbar">
+        <a className="brand" href="#">
+          <img src="/logo.jpeg" alt="Flakeprint"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+          flakeprint<span>.</span>
+        </a>
 
-        <main className="center-canvas">
-          <div className="top-utility">
-            <div className="search-pill">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="5" stroke="#72757e" strokeWidth="1.5" />
-                <path d="M11 11L14 14" stroke="#72757e" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={
-                  view === 'home'
-                    ? 'Search tested projects or suites...'
-                    : 'Search tests, settingsKey, or state...'
-                }
-                aria-label="Search"
-              />
+        <div className={`navlinks ${menu ? "open" : ""}`}>
+          <a href="#product" onClick={() => setMenu(false)}>Product</a>
+          <a href="#engine" onClick={() => setMenu(false)}>How it works</a>
+          <a href="#simulation" onClick={() => setMenu(false)}>Playground</a>
+        </div>
+
+        <a className="nav-button" href="#simulation">
+          Explore <ArrowUpRight size={16}/>
+        </a>
+
+        <button className="mobile-menu"
+          aria-label="Toggle navigation"
+          onClick={() => setMenu(!menu)}>
+          {menu ? <X/> : <Menu/>}
+        </button>
+      </nav>
+
+      <main>
+        <section className="hero" id="product">
+          <DeveloperDecor />
+          <DissolveLogo />
+
+          <motion.div className="hero-copy"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}>
+
+            <div className="eyebrow">
+              <span className="pulse-dot"/>
+              A BETTER WAY TO DEBUG CI
             </div>
 
-            {view === 'home' && (
-              <button
-                type="button"
-                className="new-space-btn action-pill-btn"
-                style={{ width: 'auto', padding: '9px 18px' }}
-                onClick={() => setImportOpen((o) => !o)}
-              >
-                <span>+ Import Projects</span>
-                <span className="action-extra-words">· from GitHub</span>
-              </button>
-            )}
+            <h1>Good code.<br/>Bad <span>tests.</span></h1>
 
-            {openedProjectId !== null && (
-              <button
-                type="button"
-                className="new-space-btn action-pill-btn"
-                style={{ width: 'auto', padding: '9px 18px' }}
-                onClick={() => setWorkflowOpen(true)}
-              >
-                <span>+ Add Workflow</span>
-                <span className="action-extra-words">· Quickstart YAML</span>
-              </button>
-            )}
+            <h2>Know which failures matter.</h2>
+
+            <p>
+              Find unreliable tests before they slow your team down.
+              Understand what failed, and why.
+            </p>
+
+            <div className="hero-actions">
+<a className="fp-workspace-entry" href="#workspace">Open workspace ↗</a>
+              <a href="#simulation" className="primary">
+                Explore Flakeprint <ArrowUpRight size={19}/>
+              </a>
+
+              <a href="#engine" className="secondary">
+                <Terminal size={18}/> How it works
+              </a>
+            </div>
+
+            <div className="technical">
+              <GitBranch size={15}/>
+              LESS NOISE.
+              <span>BETTER SOFTWARE.</span>
+            </div>
+
+          </motion.div>
+
+          <motion.div className="visual"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}>
+
+            <div className="visual-label">
+              <ScanLine size={15}/> FP_ENGINE / 001
+            </div>
+
+            <div className="orbit orbit-one"/>
+            <div className="orbit orbit-two"/>
+            <div className="orbit orbit-three"/>
+
+            <motion.div className="fingerprint"
+              animate={{ scale: [1, 1.045, 1] }}
+              transition={{ duration: 4, repeat: Infinity }}>
+              <Fingerprint strokeWidth={0.65}/>
+            </motion.div>
+
+            <div className="scanner"/>
+
+            <div className="floating-tag tag-one">
+              <CheckCircle2 size={16}/> PASS
+            </div>
+
+            <div className="floating-tag tag-two">
+              <XCircle size={16}/> FLAKE DETECTED
+            </div>
+
+            <div className="visual-bottom">
+              <span>SCANNING TEST SIGNATURE</span>
+              <span className="lime">● ACTIVE</span>
+            </div>
+
+          </motion.div>
+        </section>
+
+        <section className="problem-section">
+  <div className="section-index">02 / THE PROBLEM</div>
+
+  <div className="problem-heading">
+    <h2>Nothing changed.<br/>Except the result.</h2>
+    <p>
+      A failed test does not always mean broken code.
+      Sometimes the test itself is the problem.
+    </p>
+  </div>
+
+  <div className="run-sequence">
+    {["PASS", "FAIL", "PASS"].map((state, i) => (
+      <motion.div
+        key={i}
+        className={`run-ticket ${state.toLowerCase()}`}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: i * 0.15 }}
+        whileHover={{ rotate: i === 1 ? 3 : -3 }}
+      >
+        <div className="ticket-top">
+          <span>EXECUTION / 0{i + 1}</span>
+          <span>a7f93c2</span>
+        </div>
+        <strong>{state}</strong>
+        <div className="ticket-bottom">
+          <span>auth.test.ts</span>
+          {state === "PASS"
+            ? <CheckCircle2 size={24}/>
+            : <XCircle size={24}/>}
+        </div>
+      </motion.div>
+    ))}
+  </div>
+
+  <div className="problem-note">
+    <span>Same commit. Same test. Same environment.</span>
+    <strong>That's a flake.</strong>
+  </div>
+</section>
+
+        <section className="engine" id="engine">
+
+          <div className="eyebrow">03 / THE INVESTIGATION</div>
+
+          <h2>Follow the evidence<span>.</span></h2>
+
+          <div className="feature-grid">
+
+            {features.map((f, i) => (
+              <motion.article
+                className="feature"
+                key={f.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12 }}
+                whileHover={{ y: -7 }}>
+
+                <div className="feature-top">
+                  <f.icon size={32}/>
+                  <span>0{i + 1}</span>
+                </div>
+
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+                <ArrowUpRight size={20}/>
+
+              </motion.article>
+            ))}
+
           </div>
+        </section>
 
-          {view === 'home' && (
-            <HomePage
-              filteredProjects={filteredProjects}
-              totalProjects={projects.length}
-              importOpen={importOpen}
-              onCloseImport={() => setImportOpen(false)}
-              onImportProject={(name, suite, branch) => {
-                const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `proj-${Date.now()}`;
-                setProjects((prev) => [
-                  {
-                    id,
-                    name,
-                    suite: suite || 'ci.yml · default',
-                    branch: branch || 'flakeprint-data',
-                    healthyRate: 100,
-                    confirmedFlaky: 0,
-                    suspectedFlaky: 0,
-                    broken: 0,
-                    shards: 1,
-                    lastRun: 'Just imported',
-                    accent: 'white',
-                  },
-                  ...prev,
-                ]);
-                setImportOpen(false);
-              }}
-              onOpenProject={openProjectOverview}
-            />
-          )}
+        <section className="workspace-section">
+  <div className="section-index">04 / THE WORKSPACE</div>
 
-          {view === 'project' && openedProjectId !== null && (
-            <ProjectOverviewPage
-              activeProject={activeProject}
-              filter={filter}
-              setFilter={setFilter}
-              expandedId={expandedId}
-              setExpandedId={setExpandedId}
-              filteredFindings={filteredFindings}
-              onBackToHome={goBackToHome}
-            />
-          )}
+  <div className="workspace-intro">
+    <h2>Clarity in<br/>every commit.</h2>
+    <p>
+      An organized view of test executions, failure patterns
+      and repository reliability.
+    </p>
+  </div>
 
-          {view === 'quickstart' && openedProjectId !== null && (
-            <QuickstartYamlPage
-              activeProject={activeProject}
-              resultsGlob={resultsGlob}
-              setResultsGlob={setResultsGlob}
-              mode={mode}
-              setMode={setMode}
-              dataBranch={dataBranch}
-              setDataBranch={setDataBranch}
-              yamlSnippet={yamlSnippet}
-              copied={copied}
-              onCopy={copyYaml}
-            />
-          )}
+  <div className="workspace-frame">
+    <aside className="preview-sidebar">
+      <div className="preview-brand">
+        <img src="/logo.jpeg" alt="" />
+        flakeprint.
+      </div>
+      <small>WORKSPACE PREVIEW</small>
+      {["Overview", "Test executions", "Fingerprints",
+        "Reliability", "Integrations"].map((item, i) => (
+        <div key={item}
+          className={`preview-nav ${i === 0 ? "selected" : ""}`}>
+          <span>0{i + 1}</span>{item}
+        </div>
+      ))}
+    </aside>
 
-          {view === 'inputs' && <ActionInputsPage />}
-        </main>
-
-        <aside className="right-rail">
-          {view === 'home' ? (
-            <HomeRightRail />
-          ) : (
-            <ProjectRightRail
-              activeProject={activeProject}
-              activeDayIdx={activeDayIdx}
-              setActiveDayIdx={setActiveDayIdx}
-            />
-          )}
-        </aside>
+    <div className="preview-content">
+      <div className="preview-header">
+        <div>
+          <small>REPOSITORIES / EXAMPLE</small>
+          <h3>Repository health</h3>
+        </div>
+        <span className="preview-status">DEMO DATA</span>
       </div>
 
-      {openedProjectId !== null && (
-        <AddWorkflowModal
-          open={workflowOpen}
-          activeProject={activeProject}
-          resultsGlob={resultsGlob}
-          setResultsGlob={setResultsGlob}
-          mode={mode}
-          setMode={setMode}
-          dataBranch={dataBranch}
-          setDataBranch={setDataBranch}
-          yamlSnippet={yamlSnippet}
-          copied={copied}
-          onCopy={copyYaml}
-          onClose={() => setWorkflowOpen(false)}
-          onSaveWorkflow={(suite, branch) => {
-            setProjects((prev) =>
-              prev.map((p) =>
-                p.id === activeProject.id
-                  ? { ...p, suite, branch, shards: p.shards + 1 }
-                  : p,
-              ),
-            );
-          }}
-        />
-      )}
-    </>
+      <div className="preview-stats">
+        {[
+          ["Total executions", "1,248"],
+          ["Passed", "1,184"],
+          ["Flaky tests", "18"],
+          ["Failed runs", "64"]
+        ].map(([label, value]) => (
+          <div key={label}>
+            <small>{label}</small>
+            <strong>{value}</strong>
+          </div>
+        ))}
+      </div>
+
+      <div className="chart-panel">
+        <div className="chart-heading">
+          <span>Execution activity</span>
+          <small>Illustrative history</small>
+        </div>
+
+        <div className="preview-chart">
+          {[36, 58, 44, 78, 55, 92, 38, 63, 81, 45, 66,
+            84, 54, 95, 75, 88, 42, 67, 91, 78].map((h, i) => (
+            <motion.div
+              key={i}
+              initial={{ height: 0 }}
+              whileInView={{ height: `${h}%` }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.035, duration: 0.6 }}
+              className={i % 5 === 3 ? "bad-bar" : "good-bar"}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="preview-table">
+        {[
+          ["auth.test.ts", "FLAKY"],
+          ["payment.test.ts", "HEALTHY"],
+          ["checkout.test.ts", "FAILED"]
+        ].map(([name, state]) => (
+          <div key={name}>
+            <code>{name}</code>
+            <span className={state === "HEALTHY"
+              ? "healthy-text" : "failed-text"}>
+              {state}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<section className="simulation" id="simulation">
+
+          <div className="simulation-copy">
+
+            <div className="eyebrow">
+              05 / THE PLAYGROUND
+            </div>
+
+            <h2>Try it.<br/><span>Break it.</span></h2>
+
+            <p>
+              Experience how a flaky test behaves.
+              Execute the same simulated test against an unchanged commit.
+            </p>
+
+            <button className="primary"
+              onClick={() => setRun(r => r + 1)}>
+              <Play size={17}/>
+              Execute test
+              <ArrowRight size={18}/>
+            </button>
+
+            <button className="reset"
+              onClick={() => setRun(0)}>
+              Reset simulation
+            </button>
+
+          </div>
+
+          <div className="terminal">
+
+            <div className="terminal-header">
+              <i/><i/><i/>
+              <span>flakeprint / simulation</span>
+            </div>
+
+            <div className="terminal-body">
+
+              <p>$ flakeprint inspect auth.test.ts</p>
+              <p className="muted">commit: a7f93c2</p>
+              <p className="muted">environment: ubuntu-latest</p>
+              <p>Execution #{run + 1}</p>
+
+              <motion.div
+                key={run}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className={`result ${status === "PASS" ? "pass" : "fail"}`}>
+                [{status}] auth.test.ts
+              </motion.div>
+
+              <div className="execution-history">
+                {Array.from(
+                  { length: Math.min(run + 1, 18) },
+                  (_, i) => (
+                    <div key={i}
+                      className={
+                        outcomes[(Math.max(0, run - 17) + i) % 3] === "PASS"
+                          ? "history-pass"
+                          : "history-fail"
+                      }
+                    />
+                  )
+                )}
+              </div>
+
+              <p className="muted">
+                {run >= 2
+                  ? "Flaky behaviour detected in simulation."
+                  : "Execute again to compare results."}
+              </p>
+
+              <span className="terminal-cursor">_</span>
+
+            </div>
+          </div>
+        </section>
+      <section className="closing-section">
+  <div className="closing-copy">
+    <div className="section-index">06 / BUILD BETTER</div>
+    <h2>Stop rerunning.<br/>Start understanding.</h2>
+    <a href="#simulation" className="primary">
+      Try the playground <ArrowUpRight size={20}/>
+    </a>
+  </div>
+
+  <div className="closing-mascot">
+    <img src="/logo.jpeg" alt="Flakeprint mascot"/>
+  </div>
+</section>
+</main>
+
+      <footer>
+        <a className="brand" href="#">
+          flakeprint<span>.</span>
+        </a>
+        <span>MADE FOR PEOPLE WHO BUILD.</span>
+        <GitFork size={22}/>
+      </footer>
+    </div>
   );
 }
 
-export default App;
+
+
+
+
+
+
